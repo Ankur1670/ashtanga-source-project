@@ -1,0 +1,623 @@
+@use "../../styles/variables" as *;
+
+/* ==========================================================
+   SYLLABUS
+   White section. Topics on the left, one photo on the right.
+   The photo is always exactly as tall as the topic list.
+
+   Font sizes (same on every screen):
+   h2 = 40px (28px on phones), h3 = 25px, paragraph and list = 16px
+========================================================== */
+
+.cs-syl-section {
+  --s-orange: #f58634;
+  --s-teal: #244655;
+  --s-teal-deep: #16313c;
+  --s-ink: #111618;
+  --s-text: #3e5153;
+  --s-line: #d9e5e8;
+  --s-serif: var(--heading-font, "Cormorant"), Georgia, serif;
+
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 5.5vw, 72px) 0;
+  background: #ffffff;
+}
+
+/* ========================================
+   HEADER  (full width)
+======================================== */
+
+.cs-syl-section .cs-syl-header {
+  width: 100%;
+  margin: 0 0 clamp(24px, 3.5vw, 38px);
+  text-align: center;
+
+  h2 {
+    width: 100%;
+    margin: 16px 0 14px;
+    color: var(--s-ink);
+    font-family: var(--s-serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+
+    span {
+      color: var(--s-orange);
+      font-style: italic;
+    }
+  }
+
+  p {
+    width: 100%;
+    margin: 0;
+    color: var(--black-color, #000);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+/* ========================================
+   LAYOUT  (photo stretches to the list height)
+======================================== */
+
+.cs-syl-section .cs-syl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: clamp(30px, 4vw, 56px);
+}
+
+/* ========================================
+   ICON BADGE  (same look as the Gain section)
+   One lotus icon is used for every topic.
+======================================== */
+
+.cs-syl-section .cs-syl-icon {
+  position: relative;
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  overflow: hidden;
+  color: var(--s-teal);
+  background: linear-gradient(145deg, #ffffff 0%, #fff1e2 100%);
+  border: 1px solid rgba(245, 134, 52, 0.35);
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 10px 22px -10px rgba(245, 134, 52, 0.55);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    );
+    transform: skewX(-20deg);
+    content: "";
+  }
+
+  svg {
+    position: relative;
+    z-index: 1;
+    width: 26px;
+    height: 26px;
+    filter: drop-shadow(0 4px 6px rgba(36, 70, 85, 0.25));
+  }
+}
+
+/* ========================================
+   TOPIC LIST
+   Closed: plain row.  Open: a card with an orange top bar,
+   a tinted heading strip and the points as tags.
+======================================== */
+
+.cs-syl-section .cs-syl-list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-syl-section .cs-syl-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+  background: #ffffff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  /* orange-to-teal bar along the top (open topic only) */
+  &::before {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--s-orange), var(--s-teal));
+    content: "";
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    border-color: rgba(245, 134, 52, 0.6);
+    box-shadow: 0 12px 26px -16px rgba(24, 54, 64, 0.35);
+
+    .cs-syl-icon {
+      border-color: var(--s-orange);
+    }
+  }
+
+  &.is-active {
+    border-color: rgba(245, 134, 52, 0.55);
+    box-shadow:
+      0 2px 6px rgba(24, 54, 64, 0.05),
+      0 22px 40px -22px rgba(24, 54, 64, 0.35);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .cs-syl-trigger {
+      padding-top: 14px;
+      background: linear-gradient(
+        90deg,
+        var(--primary-light, #fff3e9) 0%,
+        #ffffff 100%
+      );
+    }
+
+    .cs-syl-trigger__title {
+      color: var(--s-teal);
+    }
+
+    /* open icon is filled orange */
+    .cs-syl-icon {
+      border-color: var(--s-orange);
+      background: linear-gradient(145deg, #f9a064, var(--s-orange));
+      color: #ffffff;
+      box-shadow: 0 12px 22px -10px rgba(245, 134, 52, 0.8);
+    }
+
+    .cs-syl-toggle {
+      transform: rotate(180deg);
+      border-color: var(--s-teal);
+      background: var(--s-teal);
+      color: #ffffff;
+    }
+
+    .cs-syl-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .cs-syl-panel__inner {
+      visibility: visible;
+    }
+  }
+}
+
+.cs-syl-section .cs-syl-heading {
+  margin: 0;
+}
+
+.cs-syl-section .cs-syl-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--s-teal);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--s-orange);
+    outline-offset: -4px;
+    border-radius: 14px;
+  }
+}
+
+/* h3 = 25px on every screen */
+.cs-syl-section .cs-syl-trigger__title {
+  flex: 1;
+  min-width: 0;
+  color: var(--s-ink);
+  font-family: var(--s-serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+.cs-syl-section .cs-syl-toggle {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--s-line);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--s-teal);
+  transition: all 0.3s ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* smooth open and close */
+.cs-syl-section .cs-syl-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.cs-syl-section .cs-syl-panel__inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* points shown as tags that wrap across the card */
+.cs-syl-section .cs-syl-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 14px 16px;
+  border-top: 1px solid var(--s-line);
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 14px 8px 10px;
+    border: 1px solid var(--s-line);
+    border-radius: 12px;
+    background: var(--secondary-light, #f3f7f8);
+    color: var(--s-text);
+    font-size: 16px;
+    line-height: 1.5;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease,
+      color 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--s-orange);
+      background: #ffffff;
+      color: var(--s-ink);
+    }
+  }
+}
+
+.cs-syl-section .cs-syl-check {
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--s-orange);
+  color: #ffffff;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* icon motion only on the open topic */
+@keyframes cs-syl-shine {
+  0%, 55% { left: -80%; }
+  100% { left: 140%; }
+}
+
+@keyframes cs-syl-bob {
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-syl-section .cs-syl-item.is-active .cs-syl-icon {
+    animation: cs-syl-bob 4s ease-in-out infinite;
+
+    &::before {
+      animation: cs-syl-shine 4.5s ease-in-out infinite;
+    }
+  }
+}
+
+/* ========================================
+   PHOTO  (same height as the list)
+   Two cut corners, a solid teal block behind it
+   and a glass card holding the topic name.
+======================================== */
+
+.cs-syl-section .cs-syl-visual {
+  --cut: 46px;
+
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 380px;
+  filter: drop-shadow(0 24px 28px rgba(24, 54, 64, 0.28));
+
+  /* teal block peeking out at the bottom-left */
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(160deg, var(--s-teal) 0%, var(--s-teal-deep) 100%);
+    clip-path: polygon(
+      var(--cut) 0,
+      100% 0,
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      0 100%,
+      0 var(--cut)
+    );
+    content: "";
+    transform: translate(-14px, 14px);
+  }
+}
+
+.cs-syl-section .cs-syl-image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--s-teal);
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+
+  &:hover {
+    .cs-syl-slide.is-active img {
+      transform: scale(1.06);
+    }
+
+    .cs-syl-image__shine {
+      left: 140%;
+      transition: left 0.9s ease;
+    }
+  }
+}
+
+.cs-syl-section .cs-syl-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+
+  img {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.01);
+    transition: transform 1.2s ease;
+  }
+
+  &.is-active {
+    opacity: 1;
+  }
+}
+
+.cs-syl-section .cs-syl-image__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 49, 60, 0) 40%,
+    rgba(22, 49, 60, 0.7) 100%
+  );
+  pointer-events: none;
+}
+
+.cs-syl-section .cs-syl-image__shine {
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+/* glass card at the bottom of the photo */
+.cs-syl-section .cs-syl-card {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 4px solid var(--s-orange);
+  border-radius: 14px;
+  background: rgba(22, 49, 60, 0.45);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.cs-syl-section .cs-syl-card__tag {
+  display: block;
+  margin-bottom: 6px;
+  color: #ffd2ad;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* topic name on the photo = h3 size */
+.cs-syl-section .cs-syl-card p {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: var(--s-serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cs-syl-section .cs-syl-pager {
+  display: flex;
+  gap: 6px;
+
+  button {
+    width: 22px;
+    height: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition:
+      width 0.3s ease,
+      background 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    &.is-active {
+      width: 42px;
+      background: var(--s-orange);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* ========================================
+   TABLET  (font sizes stay the same)
+======================================== */
+
+@media (max-width: 991px) {
+  .cs-syl-section {
+    .cs-syl-layout {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    /* photo above the list, fixed height when stacked */
+    .cs-syl-visual {
+      order: -1;
+      width: calc(100% - 14px);
+      max-width: 640px;
+      height: 400px;
+      margin: 0 auto;
+    }
+  }
+}
+
+/* ========================================
+   MOBILE  (only the h2 and the spacing get smaller)
+======================================== */
+
+@media (max-width: 575px) {
+  .cs-syl-section {
+    .cs-syl-header h2 {
+      font-size: 28px;
+    }
+
+    .cs-syl-visual {
+      --cut: 32px;
+
+      height: 330px;
+      min-height: 330px;
+
+      &::before {
+        transform: translate(-8px, 8px);
+      }
+    }
+
+    .cs-syl-card {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 12px 14px 12px 16px;
+    }
+
+    .cs-syl-trigger {
+      gap: 10px;
+      padding: 9px 10px;
+    }
+
+    .cs-syl-icon {
+      flex-basis: 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+
+      svg {
+        width: 23px;
+        height: 23px;
+      }
+    }
+
+    .cs-syl-toggle {
+      flex-basis: 28px;
+      width: 28px;
+      height: 28px;
+    }
+
+    .cs-syl-points {
+      padding: 12px 10px 14px;
+    }
+
+    .cs-syl-points li {
+      padding: 7px 12px 7px 9px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-syl-section {
+    .cs-syl-item,
+    .cs-syl-panel,
+    .cs-syl-slide,
+    .cs-syl-slide img,
+    .cs-syl-toggle,
+    .cs-syl-pager button,
+    .cs-syl-points li {
+      transition: none;
+    }
+  }
+}

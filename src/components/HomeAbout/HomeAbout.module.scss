@@ -1,0 +1,784 @@
+
+@use "@/styles/variables" as *;
+
+/* =========================================
+   HOME ABOUT SECTION
+========================================= */
+
+:global(.home-about-section) {
+  position: relative;
+  width: 100%;
+  padding: clamp(42px, 5vw, 68px) 0;
+  background: var(--white-color, #fff);
+  color: var(--secondary-color, #244655);
+}
+
+:global(.home-about-content) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+:global(.home-about-eyebrow) {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+  color: var(--primary-color, #f58634);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+:global(.home-about-eyebrow-line) {
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  border-radius: 10px;
+  background: var(--primary-color, #f58634);
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+:global(.home-about-heading) {
+  max-width: 620px;
+  margin: 0 0 18px;
+  color: var(--secondary-color, #244655);
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(36px, 3.4vw, 49px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  overflow-wrap: break-word;
+}
+
+:global(.home-about-heading-accent) {
+  color: var(--primary-color, #f58634);
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+:global(.home-about-description) {
+  color: var(--secondary-color, #244655);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+:global(.home-about-description) p {
+  margin: 0 0 12px;
+}
+
+:global(.home-about-description) p:last-child {
+  margin-bottom: 0;
+}
+
+:global(.home-about-description) strong {
+  color: var(--primary-color, #f58634);
+  font-weight: 700;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+:global(.home-about-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+:global(.home-about-actions) a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+:global(.home-about-actions) a span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+:global(.home-about-actions) a:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   IMAGE COLLAGE
+========================================= */
+
+:global(.home-about-visual) {
+  position: relative;
+  width: 100%;
+  max-width: 590px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0;
+}
+
+:global(.home-about-image-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+:global(.home-about-image-card) {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border-color, #d9e5e8);
+  border-radius: 15px;
+  background: var(--secondary-light, #f3f7f8);
+  box-shadow: 0 5px 16px rgb(36 70 85 / 6%);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+:global(.home-about-image-card) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+/* Logo tile */
+
+:global(.home-about-logo-card) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: transparent;
+  background: var(--secondary-color, #244655);
+}
+
+:global(.home-about-logo-card) img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+:global(.home-about-group-card) img {
+  object-position: center 35%;
+}
+
+:global(.home-about-practice-card) img,
+:global(.home-about-class-card) img {
+  object-position: center;
+}
+
+/* Image hover */
+
+:global(.home-about-image-card):hover {
+  border-color: var(--primary-color, #f58634);
+  box-shadow: 0 10px 24px rgb(36 70 85 / 12%);
+}
+
+:global(.home-about-image-card):hover img {
+  transform: scale(1.045);
+}
+
+/* Image overlay */
+
+:global(.home-about-image-shine) {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 60%,
+    rgb(36 70 85 / 10%) 100%
+  );
+  pointer-events: none;
+}
+
+/* =========================================
+   IMAGE BADGE
+========================================= */
+
+:global(.home-about-image-badge) {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 20px);
+  padding: 11px 14px;
+  border: 1px solid var(--border-color, #d9e5e8);
+  border-radius: 12px;
+  background: var(--white-color, #fff);
+  box-shadow: 0 6px 20px rgb(36 70 85 / 12%);
+}
+
+:global(.home-about-badge-icon) {
+  display: flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--primary-light, #fff3e9);
+  color: var(--primary-color, #f58634);
+  font-size: 20px;
+}
+
+:global(.home-about-badge-text) {
+  min-width: 0;
+}
+
+:global(.home-about-image-badge) strong,
+:global(.home-about-image-badge) small {
+  display: block;
+}
+
+:global(.home-about-image-badge) strong {
+  color: var(--secondary-color, #244655);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+:global(.home-about-image-badge) small {
+  margin-top: 2px;
+  color: var(--secondary-color, #244655);
+  font-size: 10px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* =========================================
+   PREMIUM GRADIENT COUNTERS
+========================================= */
+
+:global(.home-about-stats) {
+  position: relative;
+  margin-top: 36px;
+  padding-top: 22px;
+}
+
+/* Section heading */
+
+:global(.home-about-stats-heading) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 19px;
+}
+
+:global(.home-about-stats-eyebrow) {
+  flex-shrink: 0;
+  color: var(--secondary-color, #244655);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+:global(.home-about-stats-rule) {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #f58634 0%,
+    #244655 60%,
+    transparent 100%
+  );
+}
+
+/* Individual counter panel */
+
+:global(.home-about-stat) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 185px;
+  padding: 18px 17px 17px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(
+      140deg,
+      #f58634 0%,
+      #f5c49f 38%,
+      #244655 100%
+    ) border-box;
+}
+
+/* Index and icon */
+
+:global(.home-about-stat-top) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1px;
+}
+
+:global(.home-about-stat-index) {
+  color: #91a0a3;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+:global(.home-about-stat-icon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #f0d7c3;
+  border-radius: 50%;
+  background: #fff8f2;
+  color: var(--primary-color, #f58634);
+  font-size: 16px;
+}
+
+/* Animated number */
+
+:global(.home-about-stat-number) {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0 0 11px;
+  color: var(--secondary-color, #244655);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+  font-variant-numeric: tabular-nums;
+}
+
+:global(.home-about-stat-number) span + span {
+  color: var(--primary-color, #f58634);
+}
+
+/* Counter label */
+
+:global(.home-about-stat-label) {
+  margin: 0 0 6px;
+  color: var(--secondary-color, #244655);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Supporting text */
+
+:global(.home-about-stat-detail) {
+  margin: 0;
+  color: #6b7c80;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  :global(.home-about-stats) {
+    margin-top: 30px;
+  }
+
+  :global(.home-about-stat) {
+    min-height: 172px;
+    padding: 16px 14px;
+  }
+
+  :global(.home-about-stat-number) {
+    font-size: 31px;
+  }
+
+  :global(.home-about-stat-label) {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  :global(.home-about-section) {
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  :global(.home-about-stats) {
+    margin-top: 24px;
+    padding-top: 15px;
+  }
+
+  :global(.home-about-stats-heading) {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  :global(.home-about-stats-eyebrow) {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  :global(.home-about-stat) {
+    min-height: 160px;
+    padding: 14px 12px;
+    border-radius: 10px;
+  }
+
+  :global(.home-about-stat-top) {
+    margin-bottom: 15px;
+  }
+
+  :global(.home-about-stat-icon) {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+  :global(.home-about-stat-number) {
+    margin-bottom: 9px;
+    font-size: clamp(24px, 6.8vw, 30px);
+    letter-spacing: -0.9px;
+  }
+
+  :global(.home-about-stat-label) {
+    font-size: 13px;
+  }
+
+  :global(.home-about-stat-detail) {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  :global(.home-about-stat-bottom-line) {
+    width: 30px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.home-about-stats) *,
+  :global(.home-about-stats) *::before,
+  :global(.home-about-stats) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
+
+/* =========================================
+   COMPACT EDITORIAL YOGA COURSE CARDS
+========================================= */
+
+:global(.home-about-training) {
+  margin-top: 34px;
+}
+
+/* Card */
+:global(.home-about-course-card) {
+  --course-accent: #f58634;
+  --course-deep: #244655;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(
+      135deg,
+      var(--course-deep),
+      #aab9bc 42%,
+      var(--course-accent)
+    ) border-box;
+  box-shadow: 0 7px 22px rgb(36 70 85 / 5%);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+:global(.course-card-2) {
+  --course-accent: #244655;
+  --course-deep: #f58634;
+}
+
+:global(.course-card-3) {
+  --course-accent: #f58634;
+  --course-deep: #244655;
+}
+
+/* Image takes the entire top section */
+:global(.home-about-course-image) {
+  position: relative;
+  height: 205px;
+  min-height: 205px;
+  overflow: hidden;
+  background: #edf1ef;
+}
+
+:global(.home-about-course-image) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Image overlay */
+:global(.home-about-course-image-overlay) {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(20 39 45 / 3%) 20%,
+    rgb(20 39 45 / 48%) 100%
+  );
+  pointer-events: none;
+}
+
+/* Number badge */
+:global(.home-about-course-number) {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: #244655;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+/* Course level */
+:global(.home-about-course-level) {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 9px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 4px;
+  background: rgb(36 70 85 / 75%);
+  color: #fff;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+}
+
+/* Compact content area */
+:global(.home-about-course-copy) {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 17px 17px 13px;
+  background: #fff;
+}
+
+:global(.home-about-course-title) {
+  margin: 0 0 9px;
+  color: var(--secondary-color, #244655);
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(25px, 2.2vw, 31px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+
+
+/* Exact course descriptions retained */
+:global(.home-about-course-description) {
+  margin: 0;
+  color: #61747a;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* Bottom CTA */
+:global(.home-about-course-link) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 17px;
+  color: #244655;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+}
+
+:global(.home-about-course-arrow) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f58634, #244655);
+  color: #fff;
+  font-size: 15px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.home-about-course-card):hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 18px 35px rgb(36 70 85 / 12%),
+      0 5px 16px rgb(245 134 52 / 10%);
+  }
+
+  :global(.home-about-course-card):hover
+    :global(.home-about-course-image) img {
+    transform: scale(1.08);
+  }
+
+  :global(.home-about-course-card):hover
+    :global(.home-about-course-title)::after {
+    width: 65px;
+  }
+
+  :global(.home-about-course-card):hover
+    :global(.home-about-course-arrow) {
+    transform: rotate(45deg);
+    box-shadow: 0 4px 12px rgb(36 70 85 / 25%);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  :global(.home-about-training) {
+    margin-top: 28px;
+  }
+
+  :global(.home-about-course-image) {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  :global(.home-about-course-copy) {
+    padding: 15px 14px 12px;
+  }
+
+  :global(.home-about-course-title) {
+    font-size: 27px;
+  }
+
+  :global(.home-about-course-description) {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  :global(.home-about-training) {
+    margin-top: 24px;
+  }
+
+  :global(.home-about-course-card) {
+    border-radius: 14px;
+  }
+
+  :global(.home-about-course-image) {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  :global(.home-about-course-copy) {
+    padding: 14px 14px 12px;
+  }
+
+  :global(.home-about-course-title) {
+    margin-bottom: 8px;
+    font-size: 28px;
+  }
+
+  :global(.home-about-course-description) {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  :global(.home-about-course-link) {
+    padding-top: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  :global(.home-about-course-card),
+  :global(.home-about-course-card) *,
+  :global(.home-about-course-card) *::before,
+  :global(.home-about-course-card) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

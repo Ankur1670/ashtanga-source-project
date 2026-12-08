@@ -1,0 +1,27 @@
+// ==========================================================
+// Design tokens — Ashtanga Yoga In Rishikesh
+// ==========================================================
+
+// Colors
+$primary-color: #f58634;
+$secondary-color: #244655;
+$white-color: #ffffff;
+$black-color: #000000;
+$primary-light: #fff3e9;
+$secondary-light: #f3f7f8;
+$border-color: #d9e5e8;
+$vt-primary: #f58634;
+$vt-primary-dim: #c76a24;
+$vt-secondary-deep: #1c2e33;
+$vt-cream: #faf5ec;
+
+// Fonts
+// next/font/google exposes these CSS variables (see src/app/layout.jsx),
+// which guarantees self-hosted fonts and zero layout shift.
+$heading-font: var(--font-cormorant), "Cormorant", serif;
+$paragraph-font: var(--font-montserrat), "Montserrat", sans-serif;
+
+// Layout
+$header-height: 84px;
+$radius: 14px;
+$transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);

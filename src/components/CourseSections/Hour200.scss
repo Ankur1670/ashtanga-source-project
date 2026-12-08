@@ -1,0 +1,283 @@
+/* ==========================================================
+   200 HOUR PAGE  -  small additions only
+   The 200 hour page reuses the 100 hour sections and styles.
+   This file only adds what the longer 200 hour content needs.
+========================================================== */
+
+/* ----- Syllabus: a small heading above each group of tags ----- */
+.cs-syl-section .h200-syl-group {
+  h4 {
+    margin: 0;
+    padding: 14px 16px 0;
+    border-top: 1px solid var(--s-line, #d9e5e8);
+    color: var(--secondary-color, #244655);
+    font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .cs-syl-points {
+    padding-top: 10px;
+    border-top: 0;
+  }
+}
+
+/* ----- Skills: space between the three groups ----- */
+.cs-gain-section .h200-gain-group + .h200-gain-group {
+  margin-top: 26px;
+}
+
+/* ==========================================================
+   BACKGROUND PATTERN  (like the 100 hour page: gradient, white, gradient ...)
+   About G | Audience W | Yoga Alliance G | Certification W | Syllabus G |
+   After the course W | Skills G | Price W | Schedule G | FAQ W
+========================================================== */
+@mixin h200-gradient-bg {
+  position: relative;
+  background:
+    radial-gradient(circle at 0% 0%, rgb(245 134 52 / 12%), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgb(36 70 85 / 9%), transparent 40%),
+    linear-gradient(180deg, #fffaf5 0%, #f7f4ef 100%);
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f58634 25%, #244655 50%, #f58634 75%, transparent);
+    content: "";
+  }
+}
+
+.cs-why-section.h200-ya-section {
+  @include h200-gradient-bg;
+}
+
+.cs-syl-section.h200-syl {
+  @include h200-gradient-bg;
+}
+
+.cs-asm-section.h200-asm {
+  background: #ffffff;
+
+  &::after {
+    display: none;
+  }
+}
+
+.cs-section.h200-bg-white {
+  background: #ffffff;
+
+  &::after {
+    display: none;
+  }
+}
+
+.cs-section.h200-bg-grad {
+  @include h200-gradient-bg;
+}
+
+.h200-faq-white .cs-faq-section {
+  background: #ffffff;
+
+  &::after {
+    display: none;
+  }
+}
+
+/* ----- Wide cards one under another need a gap ----- */
+.cs-why-section .cs-why-card--wide {
+  margin-bottom: clamp(16px, 2.2vw, 28px);
+}
+
+.cs-why-section .cs-why-card--wide:last-child {
+  margin-bottom: 0;
+}
+
+/* ----- Five tiles in one row on desktop ----- */
+@media (min-width: 992px) {
+  .cs-why-section .cs-why-list.h200-list-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ----- Ticked list inside a card ----- */
+.cs-why-section .h200-ticks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--w-text, #3e5153);
+    font-size: 16px;
+    line-height: 1.6;
+
+    > span:first-child {
+      display: inline-flex;
+      flex: 0 0 24px;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f9a064, var(--w-orange, #f58634));
+      color: #fff;
+      font-size: 12px;
+    }
+  }
+}
+
+/* ----- Numbered steps inside a card ----- */
+.cs-why-section .h200-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  counter-reset: h200-step;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--w-text, #3e5153);
+    font-size: 16px;
+    line-height: 1.6;
+    counter-increment: h200-step;
+
+    &::before {
+      display: inline-flex;
+      flex: 0 0 28px;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--w-teal, #244655);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      content: counter(h200-step);
+    }
+  }
+}
+
+/* ----- Skills: three group headings are 25px (the 100 hour page has one big heading) ----- */
+.cs-gain-section .h200-gain-group .cs-gain-title h3 {
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+/* ----- Skills: paragraph under a group heading ----- */
+.cs-gain-section .h200-gain-text {
+  margin: 0 0 8px;
+  color: #3e5153;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ----- Syllabus: the weekly Yin class line ----- */
+.cs-syl-section .h200-syl-note {
+  margin: 28px auto 0;
+  max-width: 760px;
+  padding: 14px 22px;
+  border: 1px dashed #f58634;
+  border-radius: 16px;
+  background: #fff3e9;
+  color: #244655;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ----- Certification: Next Level block under the list ----- */
+.cs-asm-section .h200-asm-next {
+  margin-top: 26px;
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--secondary-color, #244655);
+    font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  a {
+    color: #d96f1f;
+    font-weight: 700;
+  }
+}
+
+/* ----- Syllabus: a long area scrolls inside its tab, so the photo keeps a normal height ----- */
+.cs-syl-section.h200-syl .cs-syl-item.is-active .cs-syl-panel__inner {
+  max-height: 440px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #f58634 #f3f7f8;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f3f7f8;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: #f58634;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f58634;
+    outline-offset: -2px;
+  }
+}
+
+/* ----- Skills: two photos share the height of the list ----- */
+.cs-gain-section .h200-gain-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  padding: 0 14px 14px 0;
+
+  .h200-gain-img {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 300px;
+    margin: 0;
+  }
+
+  .h200-gain-img--a {
+    box-shadow:
+      0 28px 54px -24px rgba(22, 49, 60, 0.55),
+      12px 12px 0 rgba(245, 134, 52, 0.4);
+  }
+
+  .h200-gain-img--b {
+    border-radius: 24px 90px 24px 90px;
+    box-shadow:
+      0 28px 54px -24px rgba(22, 49, 60, 0.55),
+      12px 12px 0 rgba(36, 70, 85, 0.4);
+  }
+}

@@ -1,0 +1,250 @@
+/* ==========================================================
+   PRIVACY POLICY and REFUND POLICY pages
+   Colours and fonts come from .ay-section (Ayurveda.scss).
+   h2 40px (28px phone), h3 25px, paragraphs 16px.
+========================================================== */
+
+.pol-page {
+  // the text under the h2
+  .pol-tagline {
+    margin-top: -22px;
+    margin-bottom: 22px;
+    color: var(--ay-teal);
+    font-family: var(--ay-serif);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .pol-intro {
+    display: grid;
+    gap: 14px;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pol-updated {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    margin: 26px auto 0;
+    border: 1px solid rgb(245 134 52 / 35%);
+    border-radius: 40px;
+    background: linear-gradient(135deg, #fff 0%, #fff1e2 100%);
+    color: var(--ay-teal);
+    font-weight: 600;
+
+    svg {
+      color: var(--ay-orange-deep);
+      font-size: 22px;
+    }
+  }
+}
+
+// lotus badge + h3
+.pol-h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
+
+  h3 {
+    color: var(--ay-teal);
+    font-family: var(--ay-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__icon {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgb(245 134 52 / 30%);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff, #fff1e2);
+    box-shadow: 0 10px 20px -12px rgba(224, 111, 18, 0.55);
+    color: var(--ay-orange-deep);
+    font-size: 26px;
+  }
+}
+
+// two equal cards
+.pol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.pol-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 34px 36px;
+  border: 1px solid var(--ay-line);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fff 0%, #fff7ee 100%);
+  box-shadow: var(--ay-shadow);
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease;
+
+  &:hover {
+    border-color: rgb(245 134 52 / 45%);
+    transform: translateY(-5px);
+  }
+
+  p {
+    color: var(--ay-text);
+  }
+
+  .pol-h4 {
+    margin: 8px 0 -2px;
+    color: var(--ay-teal);
+    font-family: var(--ay-serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+}
+
+// list with a round tick
+.pol-list {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 38px;
+    color: var(--ay-text);
+    font-size: 16px;
+    line-height: 1.8;
+
+    &::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffb273, #e06f12);
+      color: #fff;
+      content: "\2713";
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    strong {
+      color: var(--ay-teal);
+      font-weight: 700;
+    }
+  }
+}
+
+// note below the cards
+.pol-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 26px;
+  margin-top: 28px;
+  border: 1px dashed rgb(245 134 52 / 55%);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff 0%, #ffefdd 100%);
+  color: var(--ay-teal);
+
+  svg {
+    flex: 0 0 26px;
+    margin-top: 3px;
+    color: var(--ay-orange-deep);
+    font-size: 26px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+// how to request: teal panel
+.pol-request {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 36px;
+  margin-top: 28px;
+  border-radius: 28px;
+  background: linear-gradient(150deg, #3a6b7e 0%, #244655 55%, #16313c 100%);
+  box-shadow:
+    0 2px 6px rgba(24, 54, 64, 0.06),
+    0 30px 52px -26px rgba(22, 49, 60, 0.7);
+
+  .pol-h3 {
+    margin-bottom: 0;
+
+    h3 {
+      color: #fff;
+    }
+  }
+
+  .pol-h3__icon {
+    border-color: rgb(255 255 255 / 25%);
+    background: rgb(255 255 255 / 12%);
+    color: #ffd2a8;
+  }
+
+  p {
+    color: rgb(255 255 255 / 92%);
+  }
+
+  a {
+    color: #ffd2a8;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pol-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pol-page .pol-tagline {
+    margin-top: -14px;
+    font-size: 22px;
+  }
+
+  .pol-card {
+    padding: 26px 20px 28px;
+  }
+
+  .pol-request {
+    padding: 26px 20px;
+  }
+
+  .pol-note {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pol-card {
+    transition: none !important;
+  }
+}

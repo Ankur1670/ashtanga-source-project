@@ -1,0 +1,183 @@
+// ==========================================================
+// CTA band: photo background, dark teal shade, text + 2 buttons
+// Buttons use the global .btn-vt (and .btn-vt--light).
+// ==========================================================
+
+.cs-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 92px) 0;
+  background: var(--secondary-color, #244655);
+  color: #fff;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+
+  // ---------- photo + shade ----------
+  &__photo {
+    z-index: -3;
+    object-fit: cover;
+    transform: scale(1.04);
+    transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover &__photo { transform: scale(1.09); }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 12% 0%, rgb(245 134 52 / 28%), transparent 42%),
+      linear-gradient(
+        100deg,
+        rgb(20 48 60 / 94%) 0%,
+        rgb(36 70 85 / 82%) 45%,
+        rgb(36 70 85 / 38%) 100%
+      );
+  }
+
+  // orange + white lines at the top and bottom edge
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--primary-color, #f58634) 25%,
+      #fff 50%,
+      var(--primary-color, #f58634) 75%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  &::before { top: 0; }
+  &::after { bottom: 0; }
+
+  // ---------- decorative rings (right side) ----------
+  &__ring {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+
+    &--one {
+      top: -90px;
+      right: -70px;
+      width: 330px;
+      height: 330px;
+      border: 2px dashed rgb(255 255 255 / 32%);
+      animation: cs-cta-spin 60s linear infinite;
+    }
+
+    &--two {
+      bottom: -110px;
+      right: 12%;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgb(245 134 52 / 55%);
+    }
+  }
+
+  // ---------- content ----------
+  &__inner { position: relative; z-index: 2; }
+
+  &__content { max-width: 680px; }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 7px 16px;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 12%);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    svg { color: var(--primary-color, #f58634); font-size: 18px; }
+  }
+
+  &__title {
+    margin: 0 0 14px;
+    color: #fff;
+    font-family: var(--heading-font, "Cormorant"), serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    em {
+      color: var(--primary-color, #f58634);
+      font-style: italic;
+    }
+  }
+
+  &__text {
+    max-width: 560px;
+    margin: 0 0 26px;
+    color: rgb(255 255 255 / 92%);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    a.btn-vt {
+      text-decoration: none;
+      &:hover { text-decoration: none; }
+    }
+    a.btn-vt--light svg { font-size: 20px; }
+  }
+}
+
+@keyframes cs-cta-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ---------- tablet and phone ----------
+@media (max-width: 767px) {
+  .cs-cta {
+    text-align: center;
+
+    &__shade {
+      background:
+        radial-gradient(circle at 50% 0%, rgb(245 134 52 / 25%), transparent 50%),
+        linear-gradient(180deg, rgb(20 48 60 / 90%), rgb(36 70 85 / 82%));
+    }
+
+    &__content { margin: 0 auto; }
+    &__text { margin-left: auto; margin-right: auto; }
+    &__actions { justify-content: center; }
+    &__ring--one { width: 220px; height: 220px; top: -80px; right: -80px; }
+    &__ring--two { display: none; }
+  }
+}
+
+@media (max-width: 575px) {
+  .cs-cta {
+    &__title { font-size: 28px; }
+
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+      a.btn-vt { width: 100%; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-cta__ring--one { animation: none; }
+  .cs-cta__photo { transition: none; }
+}

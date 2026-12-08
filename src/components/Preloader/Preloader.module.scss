@@ -1,0 +1,861 @@
+
+@use "../../styles/variables" as *;
+
+.preloader {
+  --loader-orange: #f58634;
+  --loader-teal: #244655;
+  --loader-dark: #193844;
+  --loader-cream: #faf5ec;
+
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 30px 20px;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #ffffff 0%,
+    #faf5ec 52%,
+    #f2e8d9 100%
+  );
+
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+
+  transition:
+    opacity 200ms ease,
+    visibility 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  // CSS-only hide: the loader leaves fast so it never blocks LCP/FCP.
+  animation: preloaderAutoHide 200ms ease 0.12s forwards;
+
+  &.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.035);
+    pointer-events: none;
+  }
+}
+
+@keyframes preloaderAutoHide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* BACKGROUND */
+
+.backgroundGlow {
+  position: absolute;
+  z-index: -2;
+  top: 50%;
+  left: 50%;
+
+  width: min(760px, 100vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(245, 134, 52, 0.11) 0%,
+    rgba(245, 134, 52, 0.055) 35%,
+    rgba(36, 70, 85, 0.035) 56%,
+    transparent 72%
+  );
+
+  transform: translate(-50%, -50%);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* PARTICLES — NO SASS CALCULATIONS */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+
+  top: var(--particle-top, 50%);
+  left: var(--particle-left, 50%);
+
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+
+  background: var(--loader-orange);
+  opacity: 0.32;
+
+  box-shadow: 0 0 12px rgba(245, 134, 52, 0.38);
+
+  animation:
+    particleFloat 4s ease-in-out infinite,
+    particleFade 3s ease-in-out infinite;
+
+  animation-delay: var(--particle-delay, 0s);
+
+  &:nth-child(3n) {
+    width: 3px;
+    height: 3px;
+    background: var(--loader-teal);
+    box-shadow: 0 0 10px rgba(36, 70, 85, 0.25);
+  }
+
+  &:nth-child(4n) {
+    width: 7px;
+    height: 7px;
+    background: rgba(245, 134, 52, 0.4);
+  }
+}
+
+/* CONTENT */
+
+.content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  text-align: center;
+
+  animation: contentReveal 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* LOGO STAGE */
+
+.logoStage {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 280px;
+  height: 280px;
+  margin-bottom: 24px;
+}
+
+.outerRing {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid rgba(36, 70, 85, 0.13);
+  border-radius: 50%;
+
+  animation: ringRotate 18s linear infinite;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  &::before {
+    top: 15%;
+    left: 19%;
+    background: var(--loader-orange);
+    box-shadow: 0 0 13px rgba(245, 134, 52, 0.45);
+  }
+
+  &::after {
+    right: 15%;
+    bottom: 20%;
+    width: 5px;
+    height: 5px;
+    background: var(--loader-teal);
+  }
+}
+
+.middleRing {
+  position: absolute;
+  inset: 17px;
+
+  border: 1px dashed rgba(245, 134, 52, 0.4);
+  border-radius: 50%;
+
+  animation: ringRotateReverse 22s linear infinite;
+}
+
+.innerRing {
+  position: absolute;
+  inset: 31px;
+
+  border: 1px solid rgba(245, 134, 52, 0.18);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 7px rgba(245, 134, 52, 0.025),
+    0 0 28px rgba(245, 134, 52, 0.055);
+
+  animation: innerPulse 3.5s ease-in-out infinite;
+}
+
+.orbitDot,
+.orbitDotSecondary {
+  position: absolute;
+  z-index: 2;
+
+  width: 10px;
+  height: 10px;
+
+  border: 2px solid var(--loader-cream);
+  border-radius: 50%;
+  background: var(--loader-orange);
+
+  box-shadow:
+    0 0 0 3px rgba(245, 134, 52, 0.12),
+    0 0 14px rgba(245, 134, 52, 0.25);
+}
+
+.orbitDot {
+  top: 28px;
+  left: 135px;
+
+  transform-origin: 5px 112px;
+  animation: orbitDotRotate 5s linear infinite;
+}
+
+.orbitDotSecondary {
+  right: 32px;
+  bottom: 72px;
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--loader-teal);
+  box-shadow: 0 0 12px rgba(36, 70, 85, 0.22);
+
+  animation: secondaryDot 3s ease-in-out infinite;
+}
+
+/* LOGO FRAME */
+
+.logoFrame {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 174px;
+  height: 174px;
+  padding: 15px;
+
+  border: 1px solid rgba(245, 134, 52, 0.25);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 12px 35px rgba(36, 70, 85, 0.07),
+    0 0 0 8px rgba(255, 255, 255, 0.46),
+    inset 0 0 20px rgba(245, 134, 52, 0.035);
+
+  backdrop-filter: blur(8px);
+
+  animation: logoFloat 3.8s ease-in-out infinite;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+
+    border: 1px solid transparent;
+    border-top-color: var(--loader-orange);
+    border-right-color: rgba(245, 134, 52, 0.3);
+    border-radius: inherit;
+
+    animation: ringRotate 7s linear infinite;
+    pointer-events: none;
+  }
+}
+
+.logoImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+
+  filter: drop-shadow(0 3px 8px rgba(36, 70, 85, 0.09));
+}
+
+/* CORNER DETAILS */
+
+.corner {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+
+  border-color: var(--loader-orange);
+  border-style: solid;
+  opacity: 0.65;
+}
+
+.cornerTopLeft {
+  top: 54px;
+  left: 53px;
+  border-width: 1px 0 0 1px;
+  border-radius: 4px 0 0;
+}
+
+.cornerTopRight {
+  top: 54px;
+  right: 53px;
+  border-width: 1px 1px 0 0;
+  border-radius: 0 4px 0 0;
+}
+
+.cornerBottomLeft {
+  bottom: 54px;
+  left: 53px;
+  border-width: 0 0 1px 1px;
+  border-radius: 0 0 0 4px;
+}
+
+.cornerBottomRight {
+  right: 53px;
+  bottom: 54px;
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 4px;
+}
+
+/* BRAND TEXT */
+
+.brandBlock {
+  width: 100%;
+  animation: textReveal 850ms 120ms ease both;
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+
+  color: var(--loader-orange);
+  font-family: $paragraph-font;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  line-height: 1.5;
+}
+
+.brand {
+  margin: 0;
+
+  color: var(--loader-dark);
+  font-family: $heading-font;
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.2px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 13px 0 0;
+
+  color: var(--loader-orange);
+  font-family: $paragraph-font;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  line-height: 1.6;
+
+  span {
+    display: block;
+    width: 29px;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--loader-orange)
+    );
+  }
+
+  span:last-child {
+    transform: rotate(180deg);
+  }
+}
+
+/* LOADING PROGRESS */
+
+.loadingBlock {
+  width: 230px;
+  margin-top: 38px;
+
+  animation: textReveal 850ms 250ms ease both;
+}
+
+.loadingText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: rgba(36, 70, 85, 0.7);
+  font-family: $paragraph-font;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.loadingDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  i {
+    display: block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--loader-orange);
+
+    animation: dotPulse 1.1s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 150ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 300ms;
+    }
+  }
+}
+
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+
+  border-radius: 999px;
+  background: rgba(36, 70, 85, 0.1);
+}
+
+.progressFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+
+  width: 40%;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    rgba(245, 134, 52, 0.25),
+    var(--loader-orange),
+    #ffbd83
+  );
+
+  box-shadow: 0 0 12px rgba(245, 134, 52, 0.25);
+
+  animation: progressSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.mantra {
+  margin: 15px 0 0;
+
+  color: rgba(36, 70, 85, 0.57);
+  font-family: $paragraph-font;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  line-height: 1.7;
+}
+
+/* BOTTOM ACCENT */
+
+.bottomAccent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--loader-orange) 30%,
+    var(--loader-teal) 70%,
+    transparent
+  );
+
+  opacity: 0.7;
+}
+
+/* ANIMATIONS */
+
+@keyframes ringRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringRotateReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes innerPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes orbitDotRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes secondaryDot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes particleFade {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes progressSweep {
+  from {
+    left: -40%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .logoStage {
+    width: 245px;
+    height: 245px;
+    margin-bottom: 22px;
+  }
+
+  .logoFrame {
+    width: 154px;
+    height: 154px;
+    padding: 13px;
+  }
+
+  .middleRing {
+    inset: 15px;
+  }
+
+  .innerRing {
+    inset: 27px;
+  }
+
+  .orbitDot {
+    top: 24px;
+    left: 118px;
+    transform-origin: 5px 98px;
+  }
+
+  .orbitDotSecondary {
+    right: 28px;
+    bottom: 62px;
+  }
+
+  .cornerTopLeft {
+    top: 48px;
+    left: 47px;
+  }
+
+  .cornerTopRight {
+    top: 48px;
+    right: 47px;
+  }
+
+  .cornerBottomLeft {
+    bottom: 48px;
+    left: 47px;
+  }
+
+  .cornerBottomRight {
+    right: 47px;
+    bottom: 48px;
+  }
+
+  .brand {
+    font-size: 38px;
+  }
+
+  .loadingBlock {
+    margin-top: 32px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .preloader {
+    padding: 24px 18px;
+  }
+
+  .content {
+    max-width: 340px;
+  }
+
+  .logoStage {
+    width: 210px;
+    height: 210px;
+    margin-bottom: 20px;
+  }
+
+  .middleRing {
+    inset: 13px;
+  }
+
+  .innerRing {
+    inset: 24px;
+  }
+
+  .logoFrame {
+    width: 135px;
+    height: 135px;
+    padding: 11px;
+  }
+
+  .orbitDot {
+    top: 20px;
+    left: 101px;
+    transform-origin: 5px 85px;
+  }
+
+  .orbitDotSecondary {
+    right: 24px;
+    bottom: 53px;
+  }
+
+  .cornerTopLeft {
+    top: 40px;
+    left: 40px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .cornerTopRight {
+    top: 40px;
+    right: 40px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .cornerBottomLeft {
+    bottom: 40px;
+    left: 40px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .cornerBottomRight {
+    right: 40px;
+    bottom: 40px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .brand {
+    font-size: 34px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.7px;
+  }
+
+  .location {
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 3.5px;
+
+    span {
+      width: 20px;
+    }
+  }
+
+  .loadingBlock {
+    width: 215px;
+    margin-top: 30px;
+  }
+
+  .loadingText {
+    font-size: 10px;
+  }
+
+  .mantra {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .particle:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .brandBlock,
+  .loadingBlock,
+  .outerRing,
+  .middleRing,
+  .innerRing,
+  .logoFrame,
+  .orbitDot,
+  .orbitDotSecondary,
+  .backgroundGlow,
+  .particle,
+  .progressFill,
+  .loadingDots i {
+    animation: none !important;
+  }
+
+  .preloader {
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+
+  .progressFill {
+    left: 0;
+    width: 100%;
+    opacity: 0.65;
+  }
+}

@@ -1,0 +1,734 @@
+.travel-assistance {
+  --ta-orange: #f58634;
+  --ta-orange-dark: #df7021;
+  --ta-teal: #244655;
+  --ta-teal-dark: #173641;
+  --ta-text: #586872;
+  --ta-border: #d9e5e8;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(245, 134, 52, 0.055),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(36, 70, 85, 0.055),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #fffaf5 0%,
+      #ffffff 48%,
+      #f3f7f8 100%
+    );
+
+  color: var(--ta-teal);
+
+  /* Bottom gradient line only */
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    height: 3px;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--ta-orange) 20%,
+      var(--ta-teal) 50%,
+      var(--ta-orange) 80%,
+      transparent 100%
+    );
+
+    content: "";
+    pointer-events: none;
+  }
+
+  /* Main two-column layout */
+
+  &__container {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  /* LEFT CONTENT */
+
+  &__content {
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+
+    padding: clamp(28px, 3.2vw, 52px)
+      clamp(22px, 2.5vw, 42px)
+      35px
+      clamp(22px, 2.5vw, 42px);
+
+    background: rgba(255, 255, 255, 0.84);
+  }
+
+  &__decoration {
+    position: absolute;
+    z-index: -1;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(245, 134, 52, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      position: absolute;
+      border: 1px solid rgba(36, 70, 85, 0.045);
+      border-radius: 50%;
+      content: "";
+    }
+
+    &::before {
+      inset: 15px;
+    }
+
+    &::after {
+      inset: 32px;
+    }
+
+    &--one {
+      top: -125px;
+      right: -60px;
+    }
+
+    &--two {
+      bottom: -145px;
+      left: -100px;
+      width: 220px;
+      height: 220px;
+      border-color: rgba(36, 70, 85, 0.08);
+    }
+  }
+
+  /* Heading */
+
+  &__heading {
+    position: relative;
+    max-width: 850px;
+    margin-bottom: 25px;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+
+    color: var(--ta-teal);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  &__eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: var(--ta-orange);
+    box-shadow: 0 0 0 4px rgba(245, 134, 52, 0.12);
+  }
+
+  &__heading h2 {
+    margin: 0 0 14px;
+
+    color: var(--ta-teal-dark);
+    font-family: var(--heading-font), serif;
+    font-size: clamp(34px, 3.1vw, 45px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+
+    span {
+      position: relative;
+      display: inline-block;
+      color: var(--ta-orange);
+    }
+  }
+
+  &__heading > p {
+    max-width: 760px;
+    margin: 0;
+
+    color: var(--ta-text);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  /* Travel information card */
+
+  &__table {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid var(--ta-border);
+    border-radius: 13px;
+    background: #fff;
+
+    box-shadow: 0 7px 22px rgba(36, 70, 85, 0.045);
+  }
+
+  &__table-heading {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.7fr) minmax(0, 2.3fr);
+    align-items: center;
+    gap: 18px;
+
+    min-height: 52px;
+    padding: 13px 18px;
+
+    background: var(--ta-teal);
+    color: #fff;
+
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__option {
+    display: grid;
+    grid-template-columns: 43px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+
+    padding: 20px 18px;
+
+    background: #fff;
+    transition: background 0.25s ease;
+
+    & + & {
+      border-top: 1px solid var(--ta-border);
+    }
+
+    &:hover {
+      background: #fffaf5;
+
+      .travel-assistance__icon {
+        background: var(--ta-orange);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .travel-assistance__number {
+        color: var(--ta-orange);
+      }
+    }
+  }
+
+  &__icon {
+    display: flex;
+    width: 43px;
+    height: 43px;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(36, 70, 85, 0.05);
+    border-radius: 9px;
+    background: #e1f0ec;
+
+    color: var(--ta-teal);
+
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  &__details {
+    min-width: 0;
+  }
+
+  &__option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  &__option h3 {
+    margin: 0;
+
+    color: var(--ta-teal-dark);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  &__number {
+    flex: 0 0 auto;
+
+    color: #9aa8ad;
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: color 0.25s ease;
+  }
+
+  &__option p {
+    margin: 0;
+
+    color: var(--ta-text);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  /* Travel assistance note */
+
+  &__note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 17px;
+    padding: 13px 15px;
+
+    border: 1px solid rgba(245, 134, 52, 0.17);
+    border-radius: 10px;
+    background: rgba(245, 134, 52, 0.055);
+  }
+
+  &__note-icon {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ta-orange);
+    box-shadow: 0 2px 8px rgba(36, 70, 85, 0.06);
+  }
+
+  &__note p {
+    margin: 0;
+
+    color: var(--ta-teal);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  /* RIGHT MAP */
+
+  &__map-panel {
+    position: relative;
+    height: 100%;
+    min-height: 600px;
+    overflow: hidden;
+    background: #e8efed;
+  }
+
+  &__map {
+    position: absolute;
+    inset: 0;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      border: 0;
+    }
+  }
+
+  /* Floating map location card */
+
+  &__map-card {
+    position: absolute;
+    right: 22px;
+    bottom: 24px;
+    left: 22px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 17px 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+
+    box-shadow: 0 10px 35px rgba(19, 45, 54, 0.16);
+
+    backdrop-filter: blur(14px);
+  }
+
+  &__map-pin {
+    display: inline-flex;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background: var(--ta-teal);
+    color: #fff;
+  }
+
+  &__map-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__map-label {
+    display: block;
+    margin-bottom: 4px;
+
+    color: var(--ta-orange-dark);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  &__map-info h3 {
+    margin: 0 0 4px;
+
+    color: var(--ta-teal-dark);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  &__map-info p {
+    margin: 0;
+
+    color: var(--ta-text);
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  &__map-link {
+    display: inline-flex;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--ta-orange);
+    color: #fff;
+    text-decoration: none;
+
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease;
+
+    &:hover {
+      background: var(--ta-teal);
+      color: #fff;
+      transform: translate(2px, -2px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(245, 134, 52, 0.4);
+      outline-offset: 3px;
+    }
+  }
+
+  &__map-caption {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 1;
+
+    padding: 9px 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 100px;
+    background: rgba(36, 70, 85, 0.88);
+
+    color: #fff;
+    font-family: var(--paragraph-font), sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Laptop screens */
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .travel-assistance {
+    &__content {
+      padding: 32px 22px 28px;
+    }
+
+    &__heading h2 {
+      font-size: 36px;
+    }
+
+    &__table-heading {
+      grid-template-columns: minmax(90px, 0.65fr) minmax(0, 2.35fr);
+      gap: 12px;
+      padding: 12px 13px;
+    }
+
+    &__option {
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 11px;
+      padding: 16px 13px;
+    }
+
+    &__icon {
+      width: 38px;
+      height: 38px;
+    }
+
+    &__option p {
+      font-size: 11.5px;
+    }
+
+    &__map-panel {
+      min-height: 600px;
+    }
+
+    &__map-card {
+      right: 15px;
+      bottom: 18px;
+      left: 15px;
+      padding: 14px;
+    }
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 991.98px) {
+  .travel-assistance {
+    &__content {
+      padding: 38px 24px 30px;
+    }
+
+    &__heading {
+      max-width: 760px;
+    }
+
+    &__heading h2 {
+      font-size: clamp(34px, 5vw, 44px);
+    }
+
+    &__heading > p {
+      font-size: 13px;
+    }
+
+    &__option {
+      padding: 18px;
+    }
+
+    &__option p {
+      font-size: 13px;
+    }
+
+    &__map-panel {
+      min-height: 470px;
+    }
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .travel-assistance {
+    &__content {
+      padding: 32px 15px 25px;
+    }
+
+    &__heading {
+      margin-bottom: 20px;
+    }
+
+    &__eyebrow {
+      font-size: 10px;
+      letter-spacing: 1.7px;
+    }
+
+    &__heading h2 {
+      font-size: clamp(31px, 8vw, 38px);
+    }
+
+    &__heading > p {
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    &__table {
+      border-radius: 11px;
+    }
+
+    &__table-heading {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 43px;
+      padding: 12px 14px;
+      font-size: 12px;
+
+      span:first-child {
+        display: none;
+      }
+    }
+
+    &__option {
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      padding: 15px 12px;
+    }
+
+    &__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    &__option-top {
+      margin-bottom: 5px;
+    }
+
+    &__option h3 {
+      font-size: 13px;
+    }
+
+    &__number {
+      font-size: 10px;
+    }
+
+    &__option p {
+      font-size: 11.5px;
+      line-height: 1.8;
+    }
+
+    &__note {
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px;
+    }
+
+    &__note-icon {
+      width: 30px;
+      height: 30px;
+      flex-basis: 30px;
+    }
+
+    &__note p {
+      font-size: 11px;
+    }
+
+    &__map-panel {
+      min-height: 420px;
+    }
+
+    &__map-card {
+      right: 12px;
+      bottom: 14px;
+      left: 12px;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    &__map-pin {
+      width: 37px;
+      height: 37px;
+      flex-basis: 37px;
+      border-radius: 9px;
+
+      svg {
+        width: 19px;
+        height: 19px;
+      }
+    }
+
+    &__map-info h3 {
+      font-size: 12px;
+    }
+
+    &__map-info p {
+      font-size: 10px;
+    }
+
+    &__map-label {
+      font-size: 8px;
+    }
+
+    &__map-link {
+      width: 32px;
+      height: 32px;
+      flex-basis: 32px;
+
+      svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+
+    &__map-caption {
+      top: 12px;
+      right: 12px;
+      padding: 8px 10px;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .travel-assistance__icon,
+  .travel-assistance__number,
+  .travel-assistance__map-link {
+    transition: none !important;
+  }
+}

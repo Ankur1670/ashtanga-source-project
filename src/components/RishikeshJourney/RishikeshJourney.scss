@@ -1,0 +1,423 @@
+
+@use "@/styles/variables" as *;
+
+/* =========================================
+   BRAND COLORS
+========================================= */
+
+$rj-orange: #f58634;
+$rj-teal: #244655;
+$rj-white: #ffffff;
+
+/* =========================================
+   FULL-WIDTH BACKGROUND SECTION
+========================================= */
+
+.rishikesh-journey {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 82px) 0 0;
+  background: #182f38;
+  color: $rj-white;
+}
+
+/* Background photograph */
+
+.rishikesh-journey-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.rishikesh-journey-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.015);
+}
+
+/* Dark teal overlay with orange glow */
+
+.rishikesh-journey-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgb(245 134 52 / 20%),
+      transparent 43%
+    ),
+    linear-gradient(
+      105deg,
+      rgb(22 43 51 / 94%) 0%,
+      rgb(28 48 57 / 89%) 48%,
+      rgb(25 43 53 / 78%) 100%
+    );
+}
+
+/* Top orange accent */
+
+.rishikesh-journey::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(36%, 390px);
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    $rj-orange,
+    rgb(245 134 52 / 35%),
+    transparent
+  );
+  content: "";
+}
+
+/* Bottom gradient line */
+
+.rishikesh-journey::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    $rj-orange 20%,
+    $rj-teal 50%,
+    $rj-orange 80%,
+    transparent 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.rishikesh-journey-container {
+  position: relative;
+  z-index: 1;
+}
+
+.rishikesh-journey-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.55fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 76px);
+}
+
+/* =========================================
+   HEADING COLUMN
+========================================= */
+
+.rishikesh-journey-heading {
+  position: sticky;
+  top: 30px;
+  padding: 6px 0 0;
+}
+
+.rishikesh-journey-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #ffd4b2;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.rishikesh-eyebrow-line {
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: $rj-orange;
+}
+
+.rishikesh-journey-heading h2 {
+  margin: 0;
+  color: $rj-white;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(34px, 3.5vw, 49px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+
+/* Decorative heading underline */
+
+.rishikesh-heading-accent {
+  display: block;
+  width: 76px;
+  height: 3px;
+  margin: 23px 0 17px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    $rj-orange,
+    #ffd0a8
+  );
+}
+
+.rishikesh-heading-note {
+  max-width: 290px;
+  margin: 0;
+  color: rgb(255 255 255 / 76%);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CONTENT COLUMN
+========================================= */
+
+.rishikesh-journey-copy {
+  position: relative;
+  padding: 23px 26px 19px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 9%),
+    rgb(255 255 255 / 4%)
+  );
+  box-shadow: 0 18px 45px rgb(0 0 0 / 10%);
+  backdrop-filter: blur(5px);
+}
+
+/* Fine accent at the top of the text panel */
+
+.rishikesh-journey-copy::before {
+  position: absolute;
+  top: -1px;
+  left: 25px;
+  width: 78px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: $rj-orange;
+  content: "";
+}
+
+.rishikesh-journey-paragraph {
+  position: relative;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  gap: 13px;
+  margin: 0;
+  padding: 14px 0;
+  color: rgb(255 255 255 / 90%);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.rishikesh-journey-paragraph + .rishikesh-journey-paragraph {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.rishikesh-paragraph-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  margin-top: 1px;
+  border: 1px solid rgb(245 134 52 / 42%);
+  border-radius: 10px;
+  background: rgb(245 134 52 / 11%);
+  color: #ffc394;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
+.rishikesh-journey-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 25px 0 20px;
+}
+
+.rishikesh-journey-bottom > span:not(.rishikesh-bottom-symbol) {
+  width: 45px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(245 134 52 / 70%)
+  );
+}
+
+.rishikesh-journey-bottom > span:last-child {
+  transform: rotate(180deg);
+}
+
+.rishikesh-bottom-symbol {
+  color: $rj-orange;
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  .rishikesh-journey {
+    padding-top: 45px;
+  }
+
+  .rishikesh-journey-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .rishikesh-journey-heading {
+    position: relative;
+    top: auto;
+    max-width: 700px;
+  }
+
+  .rishikesh-journey-heading h2 {
+    max-width: 650px;
+    font-size: clamp(34px, 5vw, 44px);
+  }
+
+  .rishikesh-heading-accent {
+    margin: 17px 0 12px;
+  }
+
+  .rishikesh-heading-note {
+    max-width: 480px;
+  }
+
+  .rishikesh-journey-copy {
+    padding: 17px 21px;
+  }
+
+  .rishikesh-journey-paragraph {
+    padding: 12px 0;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .rishikesh-journey {
+    padding-top: 37px;
+  }
+
+  .rishikesh-journey-background img {
+    object-position: center;
+  }
+
+  .rishikesh-journey-overlay {
+    background:
+      radial-gradient(
+        ellipse at 0% 100%,
+        rgb(245 134 52 / 14%),
+        transparent 48%
+      ),
+      linear-gradient(
+        135deg,
+        rgb(22 43 51 / 94%),
+        rgb(25 43 53 / 91%)
+      );
+  }
+
+  .rishikesh-journey-layout {
+    gap: 19px;
+  }
+
+  .rishikesh-journey-eyebrow {
+    gap: 8px;
+    margin-bottom: 13px;
+    font-size: 15px;
+    letter-spacing: 0.8px;
+  }
+
+  .rishikesh-eyebrow-line {
+    width: 23px;
+  }
+
+  .rishikesh-journey-heading h2 {
+    font-size: 32px;
+    line-height: 1.22;
+  }
+
+  .rishikesh-heading-accent {
+    width: 60px;
+    margin: 15px 0 11px;
+  }
+
+  .rishikesh-heading-note {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .rishikesh-journey-copy {
+    padding: 13px 14px;
+    border-radius: 15px;
+  }
+
+  .rishikesh-journey-copy::before {
+    left: 15px;
+    width: 58px;
+  }
+
+  .rishikesh-journey-paragraph {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .rishikesh-paragraph-marker {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  .rishikesh-journey-bottom {
+    padding: 19px 0 16px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rishikesh-journey *,
+  .rishikesh-journey *::before,
+  .rishikesh-journey *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

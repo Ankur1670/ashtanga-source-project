@@ -1,0 +1,211 @@
+@use "../../styles/variables" as *;
+
+// ==========================================================
+// Course sections - shared base
+// Uses the site theme colours from globals.scss:
+// --primary-color, --secondary-color, --primary-light,
+// --secondary-light, --border-color, --black-color, fonts.
+// ==========================================================
+
+.cs-section {
+  position: relative;
+  padding: clamp(40px, 5vw, 64px) 0;
+  background: #fff;
+  color: var(--black-color, #000);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  scroll-margin-top: 90px;
+
+  h2,
+  h3,
+  h4 { font-family: var(--heading-font, "Cormorant"), serif; }
+
+  p {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.85;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  a {
+    color: #d4691c;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+
+    &:hover { color: var(--secondary-color, #244655); }
+  }
+}
+
+// ---------- keeps decorative shapes from causing sideways scrolling ----------
+.course-page { overflow-x: clip; }
+
+// ---------- soft animated gradient (About + Gain sections) ----------
+.cs-section.cs-bg-glow {
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    125deg,
+    #fff 0%,
+    var(--primary-light, #fff3e9) 38%,
+    var(--secondary-light, #f3f7f8) 72%,
+    #fff 100%
+  );
+  background-size: 240% 240%;
+
+  // soft glows that drift behind the content
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    content: "";
+    filter: blur(70px);
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -140px;
+    left: -120px;
+    width: 440px;
+    height: 440px;
+    background: color-mix(in srgb, var(--primary-color, #f58634) 16%, transparent);
+  }
+
+  &::after {
+    right: -140px;
+    bottom: -160px;
+    width: 480px;
+    height: 480px;
+    background: color-mix(in srgb, var(--secondary-color, #244655) 11%, transparent);
+  }
+}
+
+@keyframes cs-bg-move {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes cs-bg-drift {
+  50% { transform: translate(46px, 34px) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-section.cs-bg-glow {
+    animation: cs-bg-move 16s ease-in-out infinite;
+
+    &::before { animation: cs-bg-drift 18s ease-in-out infinite; }
+    &::after { animation: cs-bg-drift 22s ease-in-out infinite reverse; }
+  }
+}
+
+// ---------- fade-in on scroll (CSS only, no JavaScript) ----------
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-reveal {
+      animation: cs-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@keyframes cs-reveal {
+  from { opacity: 0; transform: translateY(42px); }
+  to { opacity: 1; transform: none; }
+}
+
+// ---------- section heading: span + h2 (35px) + paragraph ----------
+.cs-header {
+  margin: 0 0 clamp(26px, 3.5vw, 42px);
+  text-align: center;
+
+  h2 {
+    margin: 14px 0 0;
+    color: var(--secondary-color, #244655);
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .cs-intro {
+    width: 100%;
+    margin: 20px 0 0;
+    color: var(--black-color, #000);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+.cs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary-color, #f58634) 40%, transparent);
+  border-radius: 50px;
+  background: var(--primary-light, #fff3e9);
+  color: var(--secondary-color, #244655);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+
+  i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-color, #f58634);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color, #f58634) 25%, transparent);
+  }
+}
+
+.cs-title-rule {
+  display: block;
+  width: 84px;
+  height: 4px;
+  margin: 20px auto 0;
+  border-radius: 4px;
+  background: var(--primary-color, #f58634);
+}
+
+@media (max-width: 575px) {
+  .cs-header h2 { font-size: 28px; }
+}
+
+// ==========================================================
+// BACKGROUND TONE (white / gradient)
+// A page can set the background of one section by wrapping it:
+//   <div className="cs-tone cs-tone--white"> <SomeSection /> </div>
+//   <div className="cs-tone cs-tone--grad">  <SomeSection /> </div>
+// This keeps the white, gradient, white, gradient order when sections move.
+// ==========================================================
+.course-page .cs-tone--white > .cs-section {
+  background: #fff;
+  animation: none;
+
+  &::after {
+    display: none;
+  }
+}
+
+.course-page .cs-tone--grad > .cs-section {
+  background:
+    radial-gradient(circle at 0% 0%, rgb(245 134 52 / 12%), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgb(36 70 85 / 9%), transparent 40%),
+    linear-gradient(180deg, #fffaf5 0%, #f7f4ef 100%);
+  animation: none;
+
+  // bottom line, same as the other gradient sections
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f58634 25%, #244655 50%, #f58634 75%, transparent);
+    content: "";
+  }
+}

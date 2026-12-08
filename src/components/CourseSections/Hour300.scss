@@ -1,0 +1,95 @@
+/* ==========================================================
+   300 HOUR PAGE  -  small additions only
+   The 300 hour page reuses the 100 hour sections and styles.
+========================================================== */
+
+/* ----- Why Rishikesh: the two sub-points inside the wide card ----- */
+.cs-why-section .h300-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.cs-why-section .h300-sub {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2vw, 22px);
+
+  h4 {
+    margin: 0 0 8px;
+    color: var(--w-teal, #244655);
+    font-family: var(--w-serif, "Cormorant"), Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: var(--w-text, #3e5153);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-why-section .h300-sub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Hours: the "Total" line under the list ----- */
+.cs-gain-section .h300-total {
+  margin: 10px 0 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #fff3e9;
+  color: #244655;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ----- Syllabus: smaller headings inside a tab ----- */
+.cs-syl-section .h200-syl-group {
+  h5,
+  h6 {
+    margin: 0;
+    font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+    line-height: 1.4;
+  }
+}
+
+.cs-syl-section .h300-lvl-5 h5 {
+  padding: 12px 16px 0 28px;
+  color: #e06f12;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cs-syl-section .h300-lvl-6 h6 {
+  padding: 10px 16px 0 40px;
+  color: #244655;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cs-syl-section .h300-lvl-7 h6 {
+  padding: 10px 16px 0 52px;
+  color: #3e5153;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.cs-syl-section .h300-lvl-5 .cs-syl-points,
+.cs-syl-section .h300-lvl-6 .cs-syl-points,
+.cs-syl-section .h300-lvl-7 .cs-syl-points {
+  padding-top: 8px;
+}
+
+/* ----- Syllabus: 8 areas, so each open area scrolls in a shorter box to keep the photo a normal height ----- */
+.cs-syl-section.h300-syl .cs-syl-item.is-active .cs-syl-panel__inner {
+  max-height: 300px;
+}
+

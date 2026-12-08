@@ -1,0 +1,1324 @@
+
+.yoga-teachers-page {
+  --yt-orange: #f58634;
+  --yt-orange-deep: #c76a24;
+  --yt-teal: #244655;
+  --yt-teal-deep: #1c2e33;
+  --yt-cream: #faf5ec;
+  --yt-text: #586568;
+  --yt-muted: #858d8d;
+  --yt-gold: #c9a875;
+  --yt-border: #e9e2d7;
+
+  overflow: hidden;
+  color: var(--yt-teal-deep);
+  background: #fff;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+/* ==============================
+   INTRO SECTION
+============================== */
+
+.yoga-teachers-page .teachers-intro {
+  position: relative;
+  overflow: hidden;
+  padding: 86px 0 78px;
+  background:
+    radial-gradient(
+      ellipse at 4% 0%,
+      rgb(245 134 52 / 11%),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 96% 100%,
+      rgb(36 70 85 / 8%),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #fffaf5 0%, #fff 50%, #f3f7f8 100%);
+}
+
+.yoga-teachers-page .teachers-intro::before,
+.yoga-teachers-page .teachers-intro::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border: 1px solid rgb(201 168 117 / 23%);
+  border-radius: 50%;
+}
+
+.yoga-teachers-page .teachers-intro::before {
+  top: -135px;
+  right: 4%;
+  width: 260px;
+  height: 260px;
+  box-shadow:
+    0 0 0 22px rgb(201 168 117 / 5%),
+    0 0 0 45px rgb(201 168 117 / 4%);
+}
+
+.yoga-teachers-page .teachers-intro::after {
+  bottom: -145px;
+  left: -75px;
+  width: 240px;
+  height: 240px;
+  border-color: rgb(36 70 85 / 10%);
+}
+
+.yoga-teachers-page .teachers-intro__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.yoga-teachers-page .teachers-intro__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--yt-orange-deep);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  line-height: 1.7;
+}
+
+.yoga-teachers-page .teachers-intro__eyebrow-line {
+  width: 26px;
+  height: 1px;
+  background: var(--yt-gold);
+}
+
+.yoga-teachers-page .teachers-intro h1 {
+  margin: 23px 0 20px;
+  color: var(--yt-teal);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: clamp(42px, 5.5vw, 68px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+
+.yoga-teachers-page .teachers-intro h1 span {
+  display: block;
+  color: var(--yt-orange);
+  font-style: italic;
+}
+
+.yoga-teachers-page .teachers-intro__inner > p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--yt-text);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.yoga-teachers-page .teachers-intro__signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 29px;
+  color: var(--yt-muted);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+}
+
+.yoga-teachers-page .teachers-intro__signature svg {
+  width: 34px;
+  height: 28px;
+  color: var(--yt-orange);
+}
+
+/* ==============================
+   DIRECTORY HEADER
+============================== */
+
+.yoga-teachers-page .teachers-directory {
+  padding: 66px 0 88px;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgb(245 134 52 / 5%),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 100% 70%,
+      rgb(36 70 85 / 5%),
+      transparent 39%
+    ),
+    linear-gradient(135deg, #fffaf5 0%, #fff 48%, #f3f7f8 100%);
+}
+
+.yoga-teachers-page .teachers-directory__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 37px;
+}
+
+.yoga-teachers-page .teachers-directory__eyebrow {
+  display: inline-block;
+  color: var(--yt-orange-deep);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.yoga-teachers-page .teachers-directory__heading h2 {
+  margin: 10px 0 0;
+  color: var(--yt-teal);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: clamp(31px, 3.5vw, 45px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.yoga-teachers-page .teachers-directory__heading h2 span {
+  color: var(--yt-orange);
+  font-style: italic;
+}
+
+.yoga-teachers-page .teachers-directory__total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 17px;
+  border: 1px solid rgb(201 168 117 / 32%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 5px 20px rgb(28 46 51 / 4%);
+}
+
+.yoga-teachers-page .teachers-directory__total strong {
+  color: var(--yt-orange);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.yoga-teachers-page .teachers-directory__total > span {
+  color: var(--yt-teal);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+}
+
+/* ==============================
+   SPACING BETWEEN ALL PROFILES
+============================== */
+
+.yoga-teachers-page .teachers-directory__list {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  width: 100%;
+}
+
+/* ==============================
+   PREMIUM PROFILE CARD
+============================== */
+
+.yoga-teachers-page .teacher-profile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgb(201 168 117 / 34%);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgb(28 46 51 / 2%),
+    0 18px 50px rgb(28 46 51 / 6%);
+  isolation: isolate;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.yoga-teachers-page .teacher-profile::before {
+  position: absolute;
+  z-index: 2;
+  top: -1px;
+  right: 16%;
+  left: 16%;
+  height: 3px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--yt-orange),
+    var(--yt-gold),
+    var(--yt-teal),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.yoga-teachers-page .teacher-profile:hover {
+  border-color: rgb(201 168 117 / 65%);
+  box-shadow:
+    0 5px 12px rgb(28 46 51 / 3%),
+    0 26px 65px rgb(28 46 51 / 11%);
+  transform: translateY(-5px);
+}
+
+.yoga-teachers-page .teacher-profile--reverse {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.yoga-teachers-page .teacher-profile--reverse .teacher-profile__visual {
+  order: 2;
+}
+
+.yoga-teachers-page .teacher-profile--reverse .teacher-profile__content {
+  order: 1;
+}
+
+/* ==============================
+   IMAGE FRAME
+============================== */
+
+.yoga-teachers-page .teacher-profile__visual {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  padding: 15px;
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      rgb(245 134 52 / 15%),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #f4eee5, #edf0ed);
+}
+
+.yoga-teachers-page .teacher-profile__image-frame {
+  position: relative;
+  height: 100%;
+  min-height: 570px;
+  padding: 7px;
+  border: 1px solid rgb(201 168 117 / 38%);
+  border-radius: 15px;
+  background: rgb(255 255 255 / 50%);
+}
+
+.yoga-teachers-page .teacher-profile__image-wrap {
+  position: relative;
+  height: 100%;
+  min-height: 556px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #d9d6cb, #b7c2be);
+  isolation: isolate;
+}
+
+.yoga-teachers-page .teacher-profile__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 35%;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 0.5s ease;
+}
+
+.yoga-teachers-page .teacher-profile:hover .teacher-profile__image {
+  transform: scale(1.055);
+}
+
+.yoga-teachers-page .teacher-profile__image-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(15 30 34 / 36%) 0%,
+      transparent 26%,
+      transparent 46%,
+      rgb(15 30 34 / 8%) 62%,
+      rgb(15 30 34 / 82%) 100%
+    );
+}
+
+.yoga-teachers-page .teacher-profile__image-top {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.yoga-teachers-page .teacher-profile__image-index {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(28 46 51 / 45%);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
+  backdrop-filter: blur(12px);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.yoga-teachers-page .teacher-profile__image-label {
+  padding: 9px 12px;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 50px;
+  color: #fff;
+  background: rgb(28 46 51 / 35%);
+  backdrop-filter: blur(12px);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+}
+
+.yoga-teachers-page .teacher-profile__image-bottom {
+  position: absolute;
+  right: 20px;
+  bottom: 23px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.yoga-teachers-page .teacher-profile__image-lotus {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 50%;
+  color: #f5c58d;
+  background: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(10px);
+}
+
+.yoga-teachers-page .teacher-profile__image-lotus svg {
+  width: 29px;
+  height: 25px;
+}
+
+.yoga-teachers-page .teacher-profile__image-bottom > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.yoga-teachers-page .teacher-profile__image-bottom small {
+  color: #f5c58d;
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.yoga-teachers-page .teacher-profile__image-bottom strong {
+  color: #fff;
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.yoga-teachers-page .teacher-profile__visual-decoration {
+  position: absolute;
+  z-index: -1;
+  right: 3px;
+  bottom: 3px;
+  width: 55px;
+  height: 55px;
+  border-right: 2px solid rgb(201 168 117 / 70%);
+  border-bottom: 2px solid rgb(201 168 117 / 70%);
+  border-radius: 0 0 14px;
+}
+
+/* ==============================
+   CONTENT PANEL
+============================== */
+
+.yoga-teachers-page .teacher-profile__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(30px, 3.6vw, 50px);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgb(245 134 52 / 7%),
+      transparent 34%
+    ),
+    linear-gradient(160deg, #fff 0%, #fff 74%, #fdfaf5 100%);
+}
+
+.yoga-teachers-page .teacher-profile__content::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 95px;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--yt-orange),
+    var(--yt-gold),
+    var(--yt-teal)
+  );
+  content: "";
+}
+
+.yoga-teachers-page .teacher-profile__topline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 9px 13px;
+  border: 1px solid rgb(201 168 117 / 38%);
+  border-radius: 50px;
+  color: var(--yt-orange-deep);
+  background: #fffaf3;
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  line-height: 1.6;
+}
+
+.yoga-teachers-page .teacher-profile__status-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--yt-orange);
+  box-shadow: 0 0 0 4px rgb(245 134 52 / 12%);
+}
+
+.yoga-teachers-page .teacher-profile__name {
+  margin: 21px 0 0;
+  color: var(--yt-teal);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: clamp(34px, 3.3vw, 47px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+
+.yoga-teachers-page .teacher-profile__divider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 19px 0 27px;
+}
+
+.yoga-teachers-page .teacher-profile__divider span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yt-gold);
+}
+
+.yoga-teachers-page .teacher-profile__divider span:nth-child(2) {
+  width: 48px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--yt-orange);
+}
+
+.yoga-teachers-page .teacher-profile__divider span:nth-child(3) {
+  width: 4px;
+  height: 4px;
+  background: var(--yt-teal);
+}
+
+/* ==============================
+   SPECIALITY AND EXPERIENCE
+============================== */
+
+.yoga-teachers-page .teacher-profile__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 27px;
+}
+
+.yoga-teachers-page .teacher-profile__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 1px solid #ebe6dc;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fffdf9, #f7f7f3);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.yoga-teachers-page .teacher-profile__detail:hover {
+  border-color: rgb(201 168 117 / 55%);
+  background: #fffaf2;
+  transform: translateY(-2px);
+}
+
+.yoga-teachers-page .teacher-profile__icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 11px;
+}
+
+.yoga-teachers-page .teacher-profile__icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.yoga-teachers-page .teacher-profile__icon--orange {
+  border-color: rgb(245 134 52 / 18%);
+  color: var(--yt-orange-deep);
+  background: linear-gradient(145deg, #fff3e7, #ffead6);
+}
+
+.yoga-teachers-page .teacher-profile__icon--teal {
+  border-color: rgb(36 70 85 / 12%);
+  color: var(--yt-teal);
+  background: linear-gradient(145deg, #eff5f5, #e4edef);
+}
+
+.yoga-teachers-page .teacher-profile__detail-copy {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.yoga-teachers-page .teacher-profile__detail-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--yt-muted);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.yoga-teachers-page .teacher-profile__detail h3 {
+  margin: 0;
+  color: var(--yt-teal);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   BIOGRAPHY
+============================== */
+
+.yoga-teachers-page .teacher-profile__biography {
+  width: 100%;
+  color: var(--yt-text);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.yoga-teachers-page .teacher-profile__biography p {
+  margin: 0 0 17px;
+  white-space: pre-line;
+}
+
+.yoga-teachers-page .teacher-profile__biography p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==============================
+   PREMIUM SIGNATURE FOOTER
+============================== */
+
+.yoga-teachers-page .teacher-profile__signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.yoga-teachers-page .teacher-profile__signature-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border: 1px solid rgb(201 168 117 / 38%);
+  border-radius: 50%;
+  color: var(--yt-orange-deep);
+  background: linear-gradient(145deg, #fffdf8, #fff2e3);
+}
+
+.yoga-teachers-page .teacher-profile__signature-icon svg {
+  width: 31px;
+  height: 26px;
+}
+
+.yoga-teachers-page .teacher-profile__signature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.yoga-teachers-page .teacher-profile__signature-text strong {
+  color: var(--yt-teal);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.yoga-teachers-page .teacher-profile__signature-text small {
+  color: var(--yt-muted);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1.6;
+}
+
+.yoga-teachers-page .teacher-profile__signature-rule {
+  height: 1px;
+  flex: 1;
+  margin-left: 5px;
+  background: linear-gradient(90deg, rgb(201 168 117 / 55%), transparent);
+}
+
+/* ==============================
+   CLOSING CTA
+============================== */
+
+.yoga-teachers-page .teachers-closing {
+  padding: 0 0 90px;
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgb(245 134 52 / 6%),
+      transparent 36%
+    ),
+    #f3f7f8;
+}
+
+.yoga-teachers-page .teachers-closing__card {
+  position: relative;
+  overflow: hidden;
+  padding: 66px 35px 49px;
+  border: 1px solid rgb(201 168 117 / 48%);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgb(245 134 52 / 11%),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgb(36 70 85 / 8%),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #fffaf5, #fff 50%, #f3f7f8);
+  text-align: center;
+  box-shadow: 0 18px 50px rgb(28 46 51 / 5%);
+}
+
+.yoga-teachers-page .teachers-closing__decor {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgb(201 168 117 / 25%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.yoga-teachers-page .teachers-closing__decor--one {
+  top: -95px;
+  left: -45px;
+  box-shadow: 0 0 0 20px rgb(201 168 117 / 5%);
+}
+
+.yoga-teachers-page .teachers-closing__decor--two {
+  right: -60px;
+  bottom: -100px;
+  width: 220px;
+  height: 220px;
+  border-color: rgb(36 70 85 / 12%);
+}
+
+.yoga-teachers-page .teachers-closing__lotus {
+  position: relative;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 23px;
+  place-items: center;
+  border: 1px solid rgb(201 168 117 / 55%);
+  border-radius: 50%;
+  color: var(--yt-orange-deep);
+  background: rgb(255 255 255 / 80%);
+  box-shadow: 0 8px 25px rgb(28 46 51 / 6%);
+}
+
+.yoga-teachers-page .teachers-closing__lotus svg {
+  width: 40px;
+  height: 32px;
+}
+
+.yoga-teachers-page .teachers-closing__eyebrow {
+  position: relative;
+  display: inline-block;
+  color: var(--yt-orange-deep);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  line-height: 1.7;
+}
+
+.yoga-teachers-page .teachers-closing h2 {
+  position: relative;
+  margin: 15px 0 17px;
+  color: var(--yt-teal);
+  font-family: var(--heading-font, "Cormorant", Georgia, serif);
+  font-size: clamp(35px, 4.5vw, 54px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.yoga-teachers-page .teachers-closing h2 span {
+  display: block;
+  color: var(--yt-orange);
+  font-style: italic;
+}
+
+.yoga-teachers-page .teachers-closing__card > p {
+  position: relative;
+  max-width: 570px;
+  margin: 0 auto;
+  color: var(--yt-text);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.yoga-teachers-page .teachers-closing__button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+  min-height: 51px;
+  margin-top: 28px;
+  padding: 12px 15px 12px 24px;
+  border: 1px solid var(--yt-orange);
+  border-radius: 5px;
+  color: #fff;
+  background: var(--yt-orange);
+  box-shadow: 0 8px 22px rgb(245 134 52 / 22%);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.yoga-teachers-page .teachers-closing__button-arrow {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 3px;
+  color: var(--yt-orange-deep);
+  background: #fff;
+  font-size: 17px;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.yoga-teachers-page .teachers-closing__button:hover {
+  border-color: var(--yt-teal);
+  color: #fff;
+  background: var(--yt-teal);
+  box-shadow: 0 12px 27px rgb(36 70 85 / 18%);
+  transform: translateY(-2px);
+}
+
+.yoga-teachers-page .teachers-closing__button:hover
+  .teachers-closing__button-arrow {
+  color: var(--yt-teal);
+  transform: translate(2px, -2px);
+}
+
+.yoga-teachers-page .teachers-closing__bottom-note {
+  position: relative;
+  display: block;
+  margin-top: 32px;
+  color: var(--yt-muted);
+  font-family: var(--paragraph-font, "Montserrat", sans-serif);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 991px) {
+  .yoga-teachers-page .teachers-intro {
+    padding: 65px 0 60px;
+  }
+
+  .yoga-teachers-page .teachers-directory {
+    padding: 48px 0 65px;
+  }
+
+  .yoga-teachers-page .teachers-directory__list {
+    gap: 32px;
+  }
+
+  .yoga-teachers-page .teacher-profile,
+  .yoga-teachers-page .teacher-profile--reverse {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+
+  .yoga-teachers-page .teacher-profile__visual {
+    padding: 10px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-frame {
+    min-height: 600px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-wrap {
+    min-height: 584px;
+  }
+
+  .yoga-teachers-page .teacher-profile__content {
+    padding: 28px 23px;
+  }
+
+  .yoga-teachers-page .teacher-profile__name {
+    font-size: clamp(30px, 3.6vw, 39px);
+  }
+
+  .yoga-teachers-page .teacher-profile__details {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .yoga-teachers-page .teacher-profile__detail {
+    align-items: center;
+    padding: 11px 12px;
+  }
+
+  .yoga-teachers-page .teacher-profile__biography {
+    font-size: 11.5px;
+    line-height: 1.9;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature {
+    padding-top: 21px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+  .yoga-teachers-page .teachers-intro {
+    padding: 47px 0 44px;
+  }
+
+  .yoga-teachers-page .teachers-intro__eyebrow {
+    gap: 7px;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .yoga-teachers-page .teachers-intro__eyebrow-line {
+    width: 15px;
+  }
+
+  .yoga-teachers-page .teachers-intro h1 {
+    margin: 19px 0 16px;
+    font-size: clamp(36px, 9vw, 48px);
+    letter-spacing: -0.5px;
+  }
+
+  .yoga-teachers-page .teachers-intro__inner > p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .yoga-teachers-page .teachers-intro__signature {
+    gap: 8px;
+    margin-top: 23px;
+    font-size: 9px;
+  }
+
+  .yoga-teachers-page .teachers-intro__signature svg {
+    width: 28px;
+    height: 24px;
+  }
+
+  .yoga-teachers-page .teachers-directory {
+    padding: 37px 0 49px;
+  }
+
+  .yoga-teachers-page .teachers-directory__heading {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .yoga-teachers-page .teachers-directory__eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
+  .yoga-teachers-page .teachers-directory__heading h2 {
+    margin-top: 8px;
+    font-size: clamp(27px, 7vw, 34px);
+  }
+
+  .yoga-teachers-page .teachers-directory__total {
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 9px;
+  }
+
+  .yoga-teachers-page .teachers-directory__total strong {
+    font-size: 28px;
+  }
+
+  .yoga-teachers-page .teachers-directory__total > span {
+    font-size: 8px;
+  }
+
+  .yoga-teachers-page .teachers-directory__list {
+    gap: 27px;
+  }
+
+  .yoga-teachers-page .teacher-profile,
+  .yoga-teachers-page .teacher-profile--reverse {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+
+  .yoga-teachers-page .teacher-profile--reverse .teacher-profile__visual,
+  .yoga-teachers-page .teacher-profile--reverse .teacher-profile__content {
+    order: initial;
+  }
+
+  .yoga-teachers-page .teacher-profile__visual {
+    min-height: 0;
+    padding: 9px 9px 0;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-frame {
+    min-height: 0;
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-wrap {
+    height: clamp(300px, 94vw, 440px);
+    min-height: 0;
+    border-radius: 8px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-top {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-index {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    font-size: 20px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-label {
+    padding: 7px 9px;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-bottom {
+    right: 14px;
+    bottom: 16px;
+    left: 14px;
+    gap: 9px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-lotus {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-lotus svg {
+    width: 25px;
+    height: 22px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-bottom small {
+    font-size: 7px;
+    letter-spacing: 1.3px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-bottom strong {
+    font-size: 19px;
+  }
+
+  .yoga-teachers-page .teacher-profile__content {
+    padding: 24px 17px 21px;
+  }
+
+  .yoga-teachers-page .teacher-profile__topline {
+    gap: 8px;
+    padding: 7px 10px;
+    font-size: 8px;
+  }
+
+  .yoga-teachers-page .teacher-profile__name {
+    margin-top: 17px;
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.1;
+  }
+
+  .yoga-teachers-page .teacher-profile__divider {
+    margin: 15px 0 21px;
+  }
+
+  .yoga-teachers-page .teacher-profile__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 21px;
+  }
+
+  .yoga-teachers-page .teacher-profile__detail {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 11px 9px;
+    border-radius: 9px;
+  }
+
+  .yoga-teachers-page .teacher-profile__icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    border-radius: 8px;
+  }
+
+  .yoga-teachers-page .teacher-profile__icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .yoga-teachers-page .teacher-profile__detail-label {
+    margin-bottom: 5px;
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+
+  .yoga-teachers-page .teacher-profile__detail h3 {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .yoga-teachers-page .teacher-profile__biography {
+    font-size: 11.5px;
+    line-height: 1.95;
+  }
+
+  .yoga-teachers-page .teacher-profile__biography p {
+    margin-bottom: 14px;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature {
+    gap: 9px;
+    padding-top: 21px;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature-icon svg {
+    width: 26px;
+    height: 23px;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature-text strong {
+    font-size: 15px;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature-text small {
+    font-size: 7px;
+  }
+
+  .yoga-teachers-page .teachers-closing {
+    padding-bottom: 50px;
+  }
+
+  .yoga-teachers-page .teachers-closing__card {
+    padding: 45px 18px 32px;
+    border-radius: 16px;
+  }
+
+  .yoga-teachers-page .teachers-closing__lotus {
+    width: 54px;
+    height: 54px;
+  }
+
+  .yoga-teachers-page .teachers-closing__eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .yoga-teachers-page .teachers-closing h2 {
+    font-size: clamp(31px, 8vw, 40px);
+  }
+
+  .yoga-teachers-page .teachers-closing__card > p {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+}
+
+/* ==============================
+   EXTRA SMALL PHONES
+============================== */
+
+@media (max-width: 380px) {
+  .yoga-teachers-page .teachers-directory__heading {
+    align-items: flex-start;
+  }
+
+  .yoga-teachers-page .teachers-directory__heading h2 {
+    font-size: 25px;
+  }
+
+  .yoga-teachers-page .teachers-directory__total {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .yoga-teachers-page .teacher-profile__details {
+    grid-template-columns: 1fr;
+  }
+
+  .yoga-teachers-page .teacher-profile__detail {
+    align-items: center;
+    padding: 11px;
+  }
+
+  .yoga-teachers-page .teacher-profile__detail h3 {
+    font-size: 11px;
+  }
+
+  .yoga-teachers-page .teacher-profile__image-wrap {
+    height: 300px;
+  }
+
+  .yoga-teachers-page .teacher-profile__content {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .yoga-teachers-page .teacher-profile__signature-rule {
+    display: none;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .yoga-teachers-page .teacher-profile,
+  .yoga-teachers-page .teacher-profile__image,
+  .yoga-teachers-page .teacher-profile__detail,
+  .yoga-teachers-page .teachers-closing__button,
+  .yoga-teachers-page .teachers-closing__button-arrow {
+    transition: none;
+  }
+
+  .yoga-teachers-page .teacher-profile:hover,
+  .yoga-teachers-page .teacher-profile__detail:hover,
+  .yoga-teachers-page .teachers-closing__button:hover {
+    transform: none;
+  }
+}

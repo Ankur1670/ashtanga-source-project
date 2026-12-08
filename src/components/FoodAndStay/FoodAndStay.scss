@@ -1,0 +1,711 @@
+.food-and-stay {
+  --fas-orange: #f58634;
+  --fas-orange-deep: #e96e16;
+  --fas-teal: #244655;
+  --fas-text: #7a695c;
+  --fas-border: #e7e3de;
+  --fas-paper: #f8f7f3;
+
+  padding: 32px 0 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 6% 0%, rgba(245, 134, 52, 0.16), transparent 40%),
+    radial-gradient(ellipse at 100% 45%, rgba(245, 134, 52, 0.10), transparent 42%),
+    var(--fas-paper);
+  color: var(--fas-teal);
+  font-family: var(--paragraph-font), sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h2,
+  h3,
+  p,
+  figure {
+    margin-top: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .fas-container {
+    width: min(1200px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .fas-section {
+    position: relative;
+    margin-bottom: 80px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // ───────── EYEBROW ─────────
+
+  .fas-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(245, 134, 52, 0.35);
+    border-radius: 30px;
+    background: #fff5ed;
+    color: var(--fas-orange-deep);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+
+    &__mark {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    &__line {
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--fas-orange);
+    }
+  }
+
+  // ───────── HEADINGS ─────────
+
+  .fas-display-title {
+    margin: 12px 0 0;
+    color: var(--fas-teal);
+    font-family: var(--heading-font), Georgia, serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+
+    em {
+      position: relative;
+      color: var(--fas-orange-deep);
+      font-style: normal;
+      font-weight: 600;
+      white-space: nowrap;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 1px;
+        width: 100%;
+        height: 8px;
+        z-index: -1;
+        border-radius: 4px;
+        background: rgba(245, 134, 52, 0.22);
+      }
+    }
+
+    > span {
+      color: var(--fas-orange);
+    }
+  }
+
+  .fas-intro-text {
+    margin: 0;
+    color: var(--fas-text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  // ───────── FOOD HEADING (split) ─────────
+
+  .fas-food-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 112px;
+    align-items: stretch;
+    gap: 40px;
+    margin-bottom: 36px;
+
+    &__main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    &__intro {
+      display: flex;
+      align-items: center;
+      padding: 4px 0 4px 22px;
+      border-left: 3px solid var(--fas-orange);
+    }
+  }
+
+  // Rotating-feel stamp badge
+  .fas-stamp {
+    position: relative;
+    align-self: center;
+    justify-self: end;
+    display: grid;
+    width: 104px;
+    height: 104px;
+    place-items: center;
+    border: 1.5px dashed rgba(245, 134, 52, 0.7);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(233, 110, 22, 0.18);
+    color: var(--fas-teal);
+    font-family: var(--heading-font), Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.2;
+    text-align: center;
+    transform: rotate(-9deg);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--fas-border);
+      border-radius: 50%;
+    }
+
+    &__spark {
+      display: block;
+      color: var(--fas-orange);
+      font-family: sans-serif;
+      font-size: 18px;
+      font-style: normal;
+    }
+  }
+
+  // ───────── PREMIUM FEATURE CARDS ─────────
+
+  .fas-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 32px;
+  }
+
+  .fas-feature {
+    position: relative;
+    min-width: 0;
+    padding: 16px 16px 16px;
+    overflow: hidden;
+    border: 1px solid var(--fas-border);
+    border-radius: 16px;
+    background: linear-gradient(150deg, #fff 0%, #fff4ea 100%);
+    box-shadow: 0 4px 14px rgba(233, 110, 22, 0.09);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    // top accent bar
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--fas-orange), var(--fas-orange-deep) 55%, transparent);
+      transform: scaleX(0.28);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    // corner glow
+    &::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 134, 52, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 134, 52, 0.5);
+      box-shadow: 0 14px 30px rgba(233, 110, 22, 0.2);
+
+      &::before {
+        transform: scaleX(1);
+      }
+    }
+
+    &__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    &__icon {
+      position: relative;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--fas-orange) 0%, var(--fas-orange-deep) 100%);
+      box-shadow:
+        0 6px 14px rgba(233, 110, 22, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      color: #fff;
+      transition: transform 0.3s ease;
+
+      // outer ring
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border: 1px dashed rgba(245, 134, 52, 0.5);
+        border-radius: 17px;
+      }
+    }
+
+    &:hover &__icon {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    &__svg {
+      width: 26px;
+      height: 26px;
+
+      .tone {
+        fill: currentColor;
+        fill-opacity: 0.28;
+        stroke: none;
+      }
+    }
+
+    // big watermark number
+    &__number {
+      color: rgba(245, 134, 52, 0.18);
+      font-family: var(--heading-font), Georgia, serif;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: var(--fas-teal);
+      font-family: var(--heading-font), Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--fas-text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  }
+
+  // ───────── PHOTO COLLAGE ─────────
+
+  .fas-gallery {
+    display: grid;
+    height: 620px;
+    grid-template-columns: 1.12fr 0.88fr 0.88fr;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+
+    &__item {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 3px solid #fff;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(150, 70, 20, 0.18);
+      isolation: isolate;
+
+      img {
+        position: relative;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(1.05) contrast(1.02);
+        transition:
+          transform 0.65s cubic-bezier(0.2, 0.65, 0.3, 1),
+          filter 0.45s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.06);
+        filter: saturate(1.15) contrast(1.04);
+      }
+
+      // slight offset on alternating tiles for a playful, unique feel
+      &--2,
+      &--5 {
+        border-radius: 16px 16px 16px 40px;
+      }
+
+      &--3,
+      &--4 {
+        border-radius: 16px 40px 16px 16px;
+      }
+    }
+
+    &__overlay {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(45, 22, 8, 0) 0%,
+        rgba(45, 22, 8, 0.02) 40%,
+        rgba(45, 22, 8, 0.2) 70%,
+        rgba(45, 22, 8, 0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    &__caption {
+      position: absolute;
+      z-index: 2;
+      bottom: 10px;
+      left: 10px;
+      display: inline-flex;
+      width: fit-content;
+      max-width: calc(100% - 20px);
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border: 1px solid rgba(245, 134, 52, 0.35);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.93);
+      color: var(--fas-teal);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    &__item:hover &__caption {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    &__leaf {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--fas-orange), var(--fas-orange-deep));
+      color: #fff;
+
+      svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+
+    &__label {
+      min-width: 0;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.2px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__arrow {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      place-items: center;
+      border: 1px solid rgba(245, 134, 52, 0.6);
+      border-radius: 50%;
+      color: var(--fas-orange-deep);
+      font-size: 12px;
+      transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    &__item:hover &__arrow {
+      transform: rotate(45deg);
+      background: var(--fas-orange);
+      color: #fff;
+    }
+
+    &__item--1 {
+      grid-column: 1;
+      grid-row: 1 / 7;
+    }
+
+    &__item--2 {
+      grid-column: 2;
+      grid-row: 1 / 4;
+    }
+
+    &__item--3 {
+      grid-column: 2;
+      grid-row: 4 / 7;
+    }
+
+    &__item--4 {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+
+    &__item--5 {
+      grid-column: 3;
+      grid-row: 3 / 5;
+    }
+
+    &__item--6 {
+      grid-column: 3;
+      grid-row: 5 / 7;
+    }
+  }
+
+  // ───────── GALLERY FOOTER ─────────
+
+  .fas-gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    color: var(--fas-orange-deep);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+
+    &__line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--fas-orange));
+
+      &:last-child {
+        background: linear-gradient(270deg, transparent, var(--fas-orange));
+      }
+    }
+  }
+
+  .fas-subtitle {
+    margin: 12px 0 0;
+    color: var(--fas-teal);
+    font-family: var(--heading-font), Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    span {
+      color: var(--fas-orange-deep);
+    }
+  }
+}
+
+// ───────── TABLET ─────────
+
+@media (max-width: 1000px) {
+  .food-and-stay {
+    .fas-container {
+      width: calc(100% - 32px);
+    }
+
+    .fas-section {
+      margin-bottom: 64px;
+    }
+
+    .fas-food-heading {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .fas-stamp {
+      display: none;
+    }
+
+    .fas-gallery {
+      height: 540px;
+      gap: 10px;
+    }
+  }
+}
+
+// ───────── MOBILE ─────────
+
+@media (max-width: 650px) {
+  .food-and-stay {
+    padding: 22px 0 28px;
+
+    .fas-container {
+      width: calc(100% - 24px);
+    }
+
+    .fas-section {
+      margin-bottom: 56px;
+    }
+
+    .fas-food-heading {
+      gap: 16px;
+      margin-bottom: 22px;
+
+      &__intro {
+        padding-left: 14px;
+      }
+    }
+
+    .fas-eyebrow {
+      padding: 5px 11px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+    }
+
+    .fas-display-title {
+      font-size: 32px;
+      letter-spacing: -0.4px;
+    }
+
+    .fas-features {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 0 0 24px;
+    }
+
+    .fas-feature {
+      padding: 14px;
+      border-radius: 14px;
+
+      &__icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 12px;
+      }
+
+      &__svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      &__number {
+        font-size: 36px;
+      }
+    }
+
+    .fas-subtitle {
+      font-size: 16px;
+    }
+
+    // 2 images per row on mobile
+    .fas-gallery {
+      height: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: none;
+      grid-auto-rows: auto;
+      gap: 10px;
+
+      &__item {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        aspect-ratio: 4 / 5;
+        border-width: 2px;
+        border-radius: 14px !important;
+
+        img {
+          position: absolute;
+          inset: 0;
+        }
+      }
+
+      &__caption {
+        bottom: 5px;
+        left: 5px;
+        max-width: calc(100% - 10px);
+        gap: 4px;
+        padding: 3px 7px 3px 3px;
+      }
+
+      &__leaf {
+        width: 20px;
+        height: 20px;
+        flex-basis: 20px;
+
+        svg {
+          width: 12px;
+          height: 12px;
+        }
+      }
+
+      &__label {
+        font-size: 10px;
+      }
+
+      &__arrow {
+        display: none;
+      }
+    }
+
+    .fas-gallery-footer {
+      gap: 8px;
+      margin-top: 22px;
+      font-size: 11px;
+
+      &__line {
+        width: 30px;
+      }
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .food-and-stay {
+    .fas-container {
+      width: calc(100% - 16px);
+    }
+
+    .fas-gallery {
+      gap: 8px;
+
+      &__label {
+        font-size: 9px;
+      }
+    }
+  }
+}
+
+// ───────── ACCESSIBILITY ─────────
+
+@media (prefers-reduced-motion: reduce) {
+  .food-and-stay *,
+  .food-and-stay *::before,
+  .food-and-stay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

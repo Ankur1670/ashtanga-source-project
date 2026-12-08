@@ -1,0 +1,474 @@
+
+@use "@/styles/variables" as *;
+
+/* =========================================
+   BRAND COLORS
+========================================= */
+
+$curriculum-orange: #f58634;
+$curriculum-teal: #244655;
+$curriculum-white: #ffffff;
+$curriculum-text: #40535a;
+$curriculum-muted: #63757b;
+$curriculum-border: #e8edef;
+
+/* =========================================
+   SECTION — PURE WHITE BACKGROUND
+========================================= */
+
+.curriculum-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(42px, 5vw, 66px) 0;
+  background: $curriculum-white;
+  color: $curriculum-teal;
+}
+
+/* Subtle orange and teal light accents */
+
+.curriculum-section::before {
+  position: absolute;
+  top: -170px;
+  right: -130px;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgb(245 134 52 / 9%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgb(245 134 52 / 2%),
+    0 0 0 56px rgb(36 70 85 / 2%);
+  content: "";
+  pointer-events: none;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.curriculum-header {
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.curriculum-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: $curriculum-teal;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.curriculum-eyebrow::before,
+.curriculum-eyebrow::after {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: $curriculum-orange;
+  content: "";
+}
+
+.curriculum-heading {
+  margin: 0;
+  color: $curriculum-teal;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.curriculum-heading span {
+  position: relative;
+  display: inline-block;
+  color: $curriculum-orange;
+}
+
+.curriculum-heading span::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    $curriculum-orange,
+    transparent
+  );
+  content: "";
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* =========================================
+   CURRICULUM CARD
+========================================= */
+
+.curriculum-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 260px;
+  padding: 23px 23px 21px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 20px;
+
+  background:
+    linear-gradient($curriculum-white, $curriculum-white) padding-box,
+    linear-gradient(
+      135deg,
+      rgb(245 134 52 / 32%),
+      $curriculum-border 43%,
+      rgb(36 70 85 / 20%)
+    ) border-box;
+
+  box-shadow:
+    0 8px 26px rgb(36 70 85 / 5%),
+    0 2px 6px rgb(36 70 85 / 2%);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Warm glow inside each card */
+
+.curriculum-card::before {
+  position: absolute;
+  top: -52px;
+  right: -42px;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(245 134 52 / 11%),
+    rgb(245 134 52 / 3%) 48%,
+    transparent 72%
+  );
+  content: "";
+  pointer-events: none;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.curriculum-card-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 83px;
+  margin-bottom: 17px;
+}
+
+.curriculum-card-number {
+  position: absolute;
+  top: -7px;
+  left: -5px;
+  color: rgb(36 70 85 / 15%);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+.curriculum-card-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgb(245 134 52 / 32%);
+  border-radius: 23px;
+  background: linear-gradient(
+    145deg,
+    #fffaf6 0%,
+    #fff0e5 100%
+  );
+  color: $curriculum-orange;
+  box-shadow:
+    inset 0 0 0 5px $curriculum-white,
+    0 7px 18px rgb(36 70 85 / 5%);
+  
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease,
+    background 0.35s ease,
+    border-radius 0.35s ease;
+}
+
+.curriculum-card-icon svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  transform: rotate(3deg);
+  transition: transform 0.35s ease;
+}
+
+.curriculum-card-spark {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: rgb(245 134 52 / 65%);
+  font-size: 19px;
+  line-height: 1;
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.curriculum-card-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+}
+
+.curriculum-card-content h3 {
+  margin: 0 0 9px;
+  color: $curriculum-teal;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.curriculum-card-content p {
+  max-width: 350px;
+  margin: 0 auto;
+  color: $curriculum-text;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.curriculum-card-content p span {
+  color: $curriculum-orange;
+  font-weight: 600;
+}
+
+/* =========================================
+   BOTTOM ACCENT
+========================================= */
+
+.curriculum-card-bottom-line {
+  display: block;
+  width: 34px;
+  height: 3px;
+  flex-shrink: 0;
+  margin: 17px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    $curriculum-orange,
+    $curriculum-teal
+  );
+  transition:
+    width 0.3s ease,
+    border-radius 0.3s ease;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .curriculum-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 18px 38px rgb(36 70 85 / 10%),
+      0 5px 15px rgb(245 134 52 / 8%);
+  }
+
+  .curriculum-card:hover::before {
+    transform: scale(1.3);
+  }
+
+  .curriculum-card:hover .curriculum-card-icon {
+    border-radius: 50%;
+    background: linear-gradient(
+      145deg,
+      $curriculum-orange,
+      #df6e22
+    );
+    color: $curriculum-white;
+    transform: rotate(0deg);
+  }
+
+  .curriculum-card:hover .curriculum-card-icon svg {
+    transform: rotate(0deg) scale(1.06);
+  }
+
+  .curriculum-card:hover .curriculum-card-spark {
+    color: $curriculum-orange;
+    transform: rotate(45deg) scale(1.2);
+  }
+
+  .curriculum-card:hover .curriculum-card-bottom-line {
+    width: 70px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  .curriculum-section {
+    padding: 45px 0;
+  }
+
+  .curriculum-header {
+    margin-bottom: 27px;
+  }
+
+  .curriculum-grid {
+    gap: 16px;
+  }
+
+  .curriculum-card {
+    min-height: 270px;
+    padding: 19px 15px 18px;
+    border-radius: 17px;
+  }
+
+  .curriculum-card-top {
+    margin-bottom: 14px;
+  }
+
+  .curriculum-card-content h3 {
+    font-size: 21px;
+  }
+
+  .curriculum-card-content p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767.98px) {
+  .curriculum-section {
+    padding: 37px 0;
+  }
+
+  .curriculum-header {
+    margin-bottom: 22px;
+  }
+
+  .curriculum-heading {
+    font-size: clamp(29px, 6vw, 35px);
+    line-height: 1.3;
+  }
+
+  .curriculum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .curriculum-card {
+    min-height: 275px;
+    padding: 17px 12px 15px;
+    border-radius: 16px;
+  }
+
+  .curriculum-card-top {
+    min-height: 69px;
+    margin-bottom: 13px;
+  }
+
+  .curriculum-card-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 19px;
+  }
+
+  .curriculum-card-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .curriculum-card-content h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+
+  .curriculum-card-content p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .curriculum-card-bottom-line {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .curriculum-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .curriculum-card {
+    min-height: 0;
+    padding: 19px 17px 17px;
+  }
+
+  .curriculum-card-top {
+    min-height: 72px;
+  }
+
+  .curriculum-card-content p {
+    max-width: 320px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .curriculum-card,
+  .curriculum-card *,
+  .curriculum-card *::before,
+  .curriculum-card *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

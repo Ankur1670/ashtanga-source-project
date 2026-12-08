@@ -1,0 +1,304 @@
+
+@use "@/styles/variables" as *;
+
+$guru-orange: #f58634;
+$guru-teal: #244655;
+$guru-white: #ffffff;
+$guru-cream: #fffaf5;
+$guru-border: #eadfd5;
+
+/* =========================================
+   SECTION
+========================================= */
+
+.spiritual-gurus-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(42px, 5vw, 64px) 0 48px;
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      rgb(245 134 52 / 9%),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgb(36 70 85 / 8%),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      #fffaf5 0%,
+      #faf8f5 48%,
+      #f0f5f5 100%
+    );
+}
+
+/* Fine gradient line at the bottom */
+
+.spiritual-gurus-section::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    $guru-orange 20%,
+    $guru-teal 50%,
+    $guru-orange 80%,
+    transparent 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.spiritual-gurus-header {
+  margin: 0 auto clamp(26px, 3vw, 38px);
+  text-align: center;
+}
+
+.spiritual-gurus-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: $guru-teal;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.spiritual-gurus-header h2 {
+  margin: 0;
+  color: $guru-teal;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(32px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.spiritual-gurus-header h2 span {
+  color: $guru-orange;
+}
+
+.spiritual-gurus-divider {
+  display: block;
+  width: 58px;
+  height: 3px;
+  margin: 15px auto 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, $guru-orange, $guru-teal);
+}
+
+/* =========================================
+   GURU GRID
+========================================= */
+
+.spiritual-gurus-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(10px, 1.7vw, 22px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   GURU ITEM
+========================================= */
+
+.spiritual-guru-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 15px 9px 17px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 24%);
+  text-align: center;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Original image artwork: no extra frame, no crop */
+
+.spiritual-guru-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 13px;
+}
+
+.spiritual-guru-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 5px 7px rgb(36 70 85 / 7%));
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Number marker */
+
+.spiritual-guru-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  margin-bottom: 9px;
+  border: 1px solid rgb(245 134 52 / 38%);
+  border-radius: 50%;
+  background: $guru-white;
+  color: $guru-orange;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Consistent title alignment */
+
+.spiritual-guru-card h3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  color: $guru-teal;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SUBTLE INTERACTION
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .spiritual-guru-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(245 134 52 / 25%);
+    background: rgb(255 255 255 / 82%);
+    box-shadow: 0 12px 30px rgb(36 70 85 / 7%);
+  }
+
+  .spiritual-guru-card:hover .spiritual-guru-image img {
+    transform: scale(1.035);
+    filter: drop-shadow(0 8px 10px rgb(36 70 85 / 12%));
+  }
+
+  .spiritual-guru-card:hover .spiritual-guru-index {
+    background: $guru-orange;
+    color: $guru-white;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+  .spiritual-gurus-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 720px;
+  }
+
+  .spiritual-guru-card {
+    padding: 14px 12px 16px;
+  }
+
+  .spiritual-guru-image {
+    max-width: 165px;
+  }
+
+  .spiritual-guru-card h3 {
+    min-height: 0;
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .spiritual-gurus-section {
+    padding: 36px 0 40px;
+  }
+
+  .spiritual-gurus-header {
+    margin-bottom: 22px;
+  }
+
+  .spiritual-gurus-header h2 {
+    font-size: 32px;
+  }
+
+  .spiritual-gurus-eyebrow {
+    letter-spacing: 1.5px;
+  }
+
+  .spiritual-gurus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .spiritual-guru-card {
+    padding: 12px 9px 14px;
+    border-color: rgb(36 70 85 / 7%);
+    border-radius: 15px;
+    background: rgb(255 255 255 / 55%);
+  }
+
+  .spiritual-guru-image {
+    max-width: 155px;
+    margin-bottom: 10px;
+  }
+
+  .spiritual-guru-index {
+    margin-bottom: 8px;
+  }
+
+  .spiritual-guru-card h3 {
+    min-height: 45px;
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .spiritual-gurus-section *,
+  .spiritual-gurus-section *::before,
+  .spiritual-gurus-section *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

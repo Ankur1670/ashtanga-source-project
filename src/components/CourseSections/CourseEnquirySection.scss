@@ -1,0 +1,1476 @@
+.course-enquiry-section {
+  --ce-orange: #f58634;
+  --ce-orange-dark: #dc7025;
+  --ce-orange-soft: #fff3e9;
+  --ce-teal: #244655;
+  --ce-teal-dark: #193844;
+  --ce-text: #69797d;
+  --ce-border: #e8eae6;
+  --ce-cream: #faf7f1;
+
+  // gap between the top of the screen and the sticky form.
+  // Increase this if your header is taller.
+  --ce-sticky-top: 140px;
+
+  position: relative;
+  // never use "overflow: hidden" here, it breaks position: sticky.
+  overflow-x: clip;
+  padding: 45px 0 55px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(245, 134, 52, 0.1),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(36, 70, 85, 0.08),
+      transparent 40%
+    ),
+    #fff;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+
+  .ce-content {
+    width: 100%;
+  }
+
+  // entrance animation
+  .ce-reveal {
+    animation: ce-rise 0.6s ease both;
+
+    &:nth-child(2) { animation-delay: 0.08s; }
+    &:nth-child(3) { animation-delay: 0.16s; }
+    &:nth-child(4) { animation-delay: 0.24s; }
+    &:nth-child(5) { animation-delay: 0.32s; }
+    &:nth-child(6) { animation-delay: 0.4s; }
+  }
+
+  // ---------- shared bits ----------
+  .ce-eyebrow {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ce-orange-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+  }
+
+  .ce-eyebrow-line {
+    width: 28px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--ce-orange);
+  }
+
+  .ce-block-eyebrow {
+    display: block;
+    color: var(--ce-orange-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .ce-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 2px 0 0;
+      color: var(--ce-teal);
+      font-family: var(--heading-font, "Cormorant"), serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    &--simple {
+      justify-content: flex-start;
+      gap: 12px;
+    }
+  }
+
+  // ---------- hero (light) ----------
+  .ce-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 26px 56px;
+    border: 1px solid var(--ce-border);
+    border-radius: 24px;
+    background:
+      radial-gradient(
+        circle at 88% 12%,
+        rgba(245, 134, 52, 0.16),
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 0% 100%,
+        rgba(36, 70, 85, 0.12),
+        transparent 48%
+      ),
+      linear-gradient(135deg, #fffaf4 0%, #ffffff 55%, #eef3f4 100%);
+    box-shadow: 0 16px 36px rgba(36, 70, 85, 0.08);
+
+    // rotating lotus / mandala decoration
+    .ce-lotus {
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 260px;
+      height: 260px;
+      fill: none;
+      stroke: rgba(245, 134, 52, 0.4);
+      stroke-width: 1;
+      animation: ce-spin 60s linear infinite;
+      pointer-events: none;
+
+      .ce-lotus-core {
+        fill: rgba(245, 134, 52, 0.45);
+        stroke: none;
+      }
+    }
+
+    .ce-hero-text {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      padding-left: 14px;
+      border-left: 3px solid var(--ce-teal);
+    }
+
+    .ce-description {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 0;
+      color: var(--ce-text);
+      font-size: 13.5px;
+      line-height: 1.9;
+
+      & + .ce-description {
+        margin-top: 12px;
+      }
+
+      &:first-of-type {
+        color: var(--ce-teal);
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+    }
+  }
+
+
+  // ---------- stats (white cards overlapping the hero) ----------
+  .ce-stats {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: -34px 16px 22px;
+    overflow: hidden;
+    border: 1px solid var(--ce-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 38px rgba(36, 70, 85, 0.15);
+  }
+
+  .ce-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px 13px;
+    border-right: 1px solid var(--ce-border);
+    transition: background 0.25s ease;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &:hover {
+      background: var(--ce-orange-soft);
+    }
+
+    .ce-stat-icon {
+      display: flex;
+      flex: 0 0 38px;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(
+        135deg,
+        var(--ce-orange),
+        var(--ce-orange-dark)
+      );
+      color: #fff;
+      box-shadow: 0 6px 12px rgba(245, 134, 52, 0.32);
+    }
+
+    small {
+      display: block;
+      margin-bottom: 2px;
+      color: #929d9e;
+      font-size: 10px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    strong {
+      display: block;
+      color: var(--ce-teal);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+  }
+
+  .ce-stat:nth-child(even) .ce-stat-icon {
+    background: linear-gradient(135deg, #244655, #193844);
+    box-shadow: 0 6px 12px rgba(36, 70, 85, 0.3);
+  }
+
+  .ce-location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border: 1px solid rgba(36, 70, 85, 0.14);
+    border-radius: 30px;
+    background: #eef3f4;
+    color: var(--ce-teal);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    svg {
+      color: var(--ce-orange);
+    }
+  }
+
+  // ---------- pricing ----------
+  .ce-pricing {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 22px;
+    padding: 24px 20px 18px;
+    border: 1px solid var(--ce-border);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f7f7 100%);
+    box-shadow: 0 12px 30px rgba(36, 70, 85, 0.08);
+
+    &::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ce-teal), #5d8190, var(--ce-orange));
+      content: "";
+    }
+  }
+
+  .ce-price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ce-price-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 16px 16px;
+    border: 1.5px solid var(--ce-border);
+    border-radius: 16px;
+    background: var(--ce-cream);
+    color: var(--ce-teal);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.28s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 134, 52, 0.6);
+    }
+
+    .ce-price-badge {
+      position: absolute;
+      top: -11px;
+      left: 16px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      background: var(--ce-orange);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 12px rgba(245, 134, 52, 0.4);
+    }
+
+    .ce-price-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .ce-price-icon {
+      display: flex;
+      flex: 0 0 40px;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ce-orange);
+      box-shadow: 0 3px 10px rgba(36, 70, 85, 0.09);
+      transition: 0.28s ease;
+    }
+
+    .ce-price-info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .ce-price-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ce-price-caption {
+      color: var(--ce-text);
+      font-size: 11px;
+      transition: color 0.28s ease;
+    }
+
+    .ce-price-check {
+      display: flex;
+      flex: 0 0 20px;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid #d5dbd9;
+      border-radius: 50%;
+      background: #fff;
+      color: transparent;
+      transition: 0.25s ease;
+    }
+
+    // currency symbol + amount are ONE string, one style
+    .ce-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .ce-price-amount {
+      color: var(--ce-teal);
+      font-family: var(--heading-font, "Cormorant"), serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.5px;
+      transition: color 0.28s ease;
+    }
+
+    .ce-price-per {
+      color: var(--ce-text);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: color 0.28s ease;
+    }
+
+    // the selected look is set at the end of this file (CSS only)
+  }
+
+  // course packages (a plain card, not a room choice)
+  .ce-price-grid--packages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  // four packages: two by two
+  .ce-price-grid--p4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // a line of words under the price (for example "with private room")
+  .ce-price-line {
+    color: var(--ce-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  // buttons right under the paragraph in the hero
+  .ce-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .ce-price-card--static {
+    cursor: default;
+
+    .ce-price-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .ce-price-amount {
+      font-size: 42px;
+    }
+
+    .ce-price-per {
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .ce-price-grid--packages {
+      gap: 8px;
+    }
+
+    .ce-price-card--static {
+      gap: 10px;
+      padding: 16px 10px 12px;
+
+      .ce-price-amount {
+        font-size: 28px;
+      }
+
+      .ce-price-name {
+        font-size: 12px;
+      }
+
+      .ce-price-caption {
+        font-size: 10px;
+      }
+    }
+  }
+
+  .ce-price-card[data-room="private"] .ce-price-icon {
+    background: #eef3f4;
+    color: var(--ce-teal);
+  }
+
+  .ce-price-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 14px 0 0;
+    color: var(--ce-text);
+    font-size: 11.5px;
+    line-height: 1.6;
+
+    svg {
+      flex: 0 0 15px;
+      color: #4c9b6a;
+    }
+  }
+
+  // ---------- highlights ----------
+  .ce-highlights {
+    margin-bottom: 22px;
+    padding: 22px 20px;
+    border: 1px solid var(--ce-border);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f7f7 100%);
+    box-shadow: 0 12px 30px rgba(36, 70, 85, 0.07);
+
+    .ce-highlights-icon {
+      display: flex;
+      flex: 0 0 46px;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #244655, #193844);
+      color: #ffb77f;
+      box-shadow: 0 8px 16px rgba(36, 70, 85, 0.3);
+    }
+  }
+
+  .ce-chip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ce-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #efe6da;
+    border-radius: 12px;
+    background: var(--ce-cream);
+    color: var(--ce-teal);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: 0.28s ease;
+
+    // two orange-tinted, two teal-tinted for rhythm
+    &:nth-child(4n + 1),
+    &:nth-child(4n + 4) {
+      background: var(--ce-orange-soft);
+    }
+
+    &:nth-child(4n + 2),
+    &:nth-child(4n + 3) {
+      border-color: rgba(36, 70, 85, 0.12);
+      background: #eef3f4;
+
+      .ce-chip-icon {
+        color: var(--ce-teal);
+      }
+    }
+
+    .ce-chip-icon {
+      display: flex;
+      flex: 0 0 30px;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ce-orange);
+      box-shadow: 0 2px 6px rgba(36, 70, 85, 0.08);
+      transition: 0.28s ease;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: var(--ce-teal);
+      background: var(--ce-teal);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(36, 70, 85, 0.25);
+
+      .ce-chip-icon {
+        background: var(--ce-orange);
+        color: #fff;
+      }
+    }
+  }
+
+  // ---------- hour breakdown ----------
+  .ce-hours {
+    margin-bottom: 22px;
+    padding: 22px 20px;
+    border: 1px solid var(--ce-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(36, 70, 85, 0.07);
+  }
+
+  // one thin bar, split in the same shares as the cards
+  .ce-hours-split {
+    display: flex;
+    gap: 4px;
+    height: 8px;
+    margin: -4px 0 16px;
+
+    span {
+      flex-basis: 0;
+      border-radius: 6px;
+      background: var(--ce-orange);
+
+      &:nth-child(4n + 2) { background: var(--ce-teal); }
+      &:nth-child(4n + 3) { background: #ffb77f; }
+      &:nth-child(4n + 4) { background: #7d9aa6; }
+    }
+  }
+
+  .ce-hours-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    // an odd count: the first (largest) card runs full width
+    &--odd .ce-hours-card:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ce-hours-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px 18px 32px;
+    overflow: hidden;
+    border: 1px solid #f6dcc6;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+    transition: 0.3s ease;
+
+    // faint big ring behind the number
+    &::before {
+      content: "";
+      position: absolute;
+      top: -38px;
+      right: -38px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(245, 134, 52, 0.14),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    h4 {
+      margin: 14px 0 0;
+      color: var(--ce-teal);
+      font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: var(--ce-orange);
+      box-shadow: 0 14px 28px rgba(36, 70, 85, 0.12);
+
+      .ce-hours-icon {
+        background: var(--ce-orange);
+        color: #fff;
+      }
+    }
+  }
+
+  .ce-hours-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ce-hours-icon {
+    display: flex;
+    flex: 0 0 56px;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff3e9, #ffe3cc);
+    color: var(--ce-teal);
+    box-shadow: 0 6px 14px rgba(245, 134, 52, 0.18);
+    transition: 0.3s ease;
+  }
+
+  .ce-hours-num {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+
+    strong {
+      color: var(--ce-orange);
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    small {
+      margin-top: 4px;
+      color: var(--ce-teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+    }
+  }
+
+  .ce-hours-note {
+    margin: 4px 0 0;
+    color: var(--ce-text);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .ce-hours-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+
+    span {
+      padding: 5px 12px;
+      border: 1px solid #f6c9a4;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ce-orange-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+  }
+
+  // how big this part is compared with the whole course
+  .ce-hours-bar {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    left: 18px;
+    height: 4px;
+    border-radius: 4px;
+    background: #f3ece3;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--ce-orange), var(--ce-teal));
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .ce-hours {
+      padding: 18px 14px;
+    }
+
+    .ce-hours-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ce-hours-num strong {
+      font-size: 40px;
+    }
+  }
+  // ---------- Rishikesh (no images) ----------
+  .ce-rishikesh {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 22px 22px 26px;
+    border: 1px solid #f1dfcf;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fff7ee 0%, #ffffff 50%, #f1f6f6 100%);
+    box-shadow: 0 14px 34px rgba(245, 134, 52, 0.12);
+
+    // colour bar on the left edge
+    &::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      background: linear-gradient(
+        180deg,
+        var(--ce-orange),
+        #f9b477,
+        var(--ce-teal)
+      );
+      content: "";
+    }
+
+    .ce-rk-glow {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(245, 134, 52, 0.22),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .ce-rk-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .ce-rk-pin {
+      display: flex;
+      flex: 0 0 54px;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(
+        135deg,
+        var(--ce-orange),
+        var(--ce-orange-dark)
+      );
+      color: #fff;
+      box-shadow:
+        0 0 0 6px rgba(245, 134, 52, 0.16),
+        0 10px 20px rgba(245, 134, 52, 0.32);
+    }
+
+    h3 {
+      margin: 3px 0 0;
+      color: var(--ce-teal);
+      font-family: var(--heading-font, "Cormorant"), serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.02;
+    }
+
+    .ce-rk-text {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 0 12px;
+      color: var(--ce-text);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .ce-rk-address {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 30px;
+      background: var(--ce-orange);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(245, 134, 52, 0.28);
+    }
+
+    .ce-rk-facts {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .ce-rk-fact {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      overflow: hidden;
+      padding: 15px 12px;
+      border: 1px solid #efe6da;
+      border-radius: 15px;
+      background: #fff;
+      transition: 0.28s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: var(--ce-orange);
+        box-shadow: 0 14px 26px rgba(245, 134, 52, 0.18);
+      }
+
+      // big faded number in the corner
+      .ce-rk-num {
+        position: absolute;
+        top: 2px;
+        right: 10px;
+        color: rgba(245, 134, 52, 0.16);
+        font-family: var(--heading-font, "Cormorant"), serif;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .ce-rk-fact-icon {
+        display: flex;
+        flex: 0 0 42px;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          var(--ce-orange),
+          var(--ce-orange-dark)
+        );
+        color: #fff;
+        box-shadow: 0 8px 14px rgba(245, 134, 52, 0.3);
+      }
+
+      &:nth-child(even) .ce-rk-fact-icon {
+        background: linear-gradient(135deg, #244655, #193844);
+        color: #ffb77f;
+        box-shadow: 0 8px 14px rgba(36, 70, 85, 0.28);
+      }
+
+      h4 {
+        margin: 0 0 3px;
+        color: var(--ce-teal);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      p {
+        margin: 0;
+        padding-right: 14px;
+        color: var(--ce-text);
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  // ---------- right column: ALWAYS STICKY ----------
+  .ce-form-column {
+    position: relative;
+  }
+
+  .ce-form-sticky {
+    position: sticky;
+    top: var(--ce-sticky-top);
+    z-index: 5;
+    width: 100%;
+    align-self: flex-start;
+
+    // short screens: the form scrolls inside itself, nothing is cut off
+    max-height: calc(100vh - var(--ce-sticky-top) - 10px);
+    padding: 2px 2px 14px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(36, 70, 85, 0.25) transparent;
+  }
+
+  // ---------- form card (compact) ----------
+  .ce-form-card {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 14px 12px;
+    border: 1px solid rgba(36, 70, 85, 0.1);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f7f7 100%);
+    box-shadow:
+      0 20px 44px rgba(36, 70, 85, 0.14),
+      0 2px 8px rgba(36, 70, 85, 0.04);
+
+    &::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--ce-orange),
+        #f9b477,
+        var(--ce-teal)
+      );
+      content: "";
+    }
+  }
+
+  .ce-form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(36, 70, 85, 0.22);
+  }
+
+  .ce-form-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .ce-form-icon {
+      display: flex;
+      flex: 0 0 38px;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #244655, #193844);
+      color: #ffb77f;
+    }
+
+    h3 {
+      margin: 0;
+      color: var(--ce-teal);
+      font-family: var(--heading-font, "Cormorant"), serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+
+      em {
+        color: var(--ce-orange);
+        font-style: normal;
+      }
+    }
+
+    p {
+      margin: 3px 0 0;
+      color: var(--ce-text);
+      font-size: 11px;
+    }
+  }
+
+  .ce-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 30px;
+    background: #edf7f0;
+    color: #43845b;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+
+    span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4da76c;
+      animation: ce-pulse 1.8s infinite;
+    }
+  }
+
+  .ce-form {
+    label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ce-teal);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ce-teal);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9aa5a8;
+      opacity: 1;
+    }
+
+    .ce-field {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 37px;
+      padding: 0 9px;
+      border: 1px solid #e6eae8;
+      border-radius: 9px;
+      background: #fcfcfb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        background 0.2s ease;
+
+      > svg {
+        flex: 0 0 15px;
+        color: var(--ce-orange);
+        stroke-width: 1.8;
+      }
+
+      input {
+        height: 35px;
+      }
+
+      &:focus-within {
+        border-color: var(--ce-orange);
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(245, 134, 52, 0.12);
+      }
+    }
+
+    .ce-phone {
+      display: flex;
+      gap: 6px;
+
+      > select {
+        flex: 0 0 106px;
+        width: 106px;
+        height: 37px;
+        padding: 0 4px;
+        border: 1px solid #e6eae8;
+        border-radius: 9px;
+        background: #fcfcfb;
+        font-size: 11px;
+      }
+
+      .ce-field {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .ce-select {
+      height: 37px;
+      padding: 0 7px;
+      border: 1px solid #e6eae8;
+      border-radius: 9px;
+      background-color: #fcfcfb;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:focus {
+        border-color: var(--ce-orange);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(245, 134, 52, 0.12);
+      }
+    }
+
+    .ce-textarea {
+      align-items: flex-start;
+      min-height: 52px;
+      padding-top: 9px;
+
+      textarea {
+        min-height: 40px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+    }
+
+    .ce-segment {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid #e6eae8;
+      border-radius: 10px;
+      background: #f4f6f4;
+
+      .ce-seg-opt {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 31px;
+        margin: 0;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--ce-text);
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+        user-select: none;
+      }
+    }
+
+    .ce-submit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 2px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(
+        135deg,
+        var(--ce-orange),
+        var(--ce-orange-dark)
+      );
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(245, 134, 52, 0.3);
+      transition: 0.25s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 24px rgba(245, 134, 52, 0.38);
+      }
+
+      svg {
+        transition: transform 0.25s ease;
+      }
+
+      &:hover svg {
+        transform: translateX(4px);
+      }
+    }
+
+    .ce-form-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 7px 0 0;
+      color: #899597;
+      font-size: 10px;
+      text-align: center;
+
+      svg {
+        flex: 0 0 13px;
+        color: #4c9b6a;
+      }
+    }
+  }
+}
+
+@keyframes ce-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ce-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ce-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(77, 167, 108, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(77, 167, 108, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(77, 167, 108, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-enquiry-section .ce-reveal,
+  .course-enquiry-section .ce-lotus,
+  .course-enquiry-section .ce-status span {
+    animation: none;
+  }
+}
+
+// TABLET (form stays sticky)
+@media (max-width: 991.98px) {
+  .course-enquiry-section {
+    --ce-sticky-top: 90px;
+    padding: 35px 0 40px;
+
+    .ce-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ce-stat:nth-child(2) {
+      border-right: 0;
+    }
+
+    .ce-stat:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--ce-border);
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: 575.98px) {
+  .course-enquiry-section {
+    --ce-sticky-top: 80px;
+    padding: 28px 0 36px;
+
+    .ce-hero {
+      padding: 22px 16px 50px;
+      border-radius: 20px;
+
+      .ce-lotus {
+        top: -70px;
+        right: -80px;
+        width: 220px;
+        height: 220px;
+      }
+    }
+
+    .ce-stats {
+      margin: -30px 8px 20px;
+    }
+
+    .ce-stat {
+      padding: 12px 9px;
+      gap: 8px;
+
+      .ce-stat-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .ce-pricing,
+    .ce-highlights {
+      padding: 16px 14px;
+    }
+
+    .ce-block-head {
+      flex-wrap: wrap;
+    }
+
+    .ce-price-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .ce-chip-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ce-chip {
+      padding: 8px;
+      gap: 7px;
+      font-size: 10.5px;
+    }
+
+    .ce-rishikesh {
+      padding: 20px 14px 16px 18px;
+
+      h3 {
+        font-size: 32px;
+      }
+
+      .ce-rk-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ce-form-card {
+      padding: 14px 12px 12px;
+    }
+
+    .ce-form-title h3 {
+      font-size: 27px;
+    }
+
+    .ce-form .ce-phone > select {
+      flex-basis: 92px;
+      width: 92px;
+    }
+  }
+}
+
+// =====================================================================
+// ACCOMMODATION CHOICE (pure CSS, works before JavaScript has loaded)
+// Two hidden radio buttons sit at the top of the section. The price
+// cards and the form buttons are <label>s for the SAME radios, so
+// choosing one place always selects the other.
+// =====================================================================
+@mixin ce-card-selected {
+  border-color: var(--ce-orange);
+  background: var(--ce-orange-soft);
+  box-shadow: 0 14px 28px rgba(245, 134, 52, 0.2);
+
+  .ce-price-amount {
+    color: var(--ce-orange-dark);
+  }
+
+  .ce-price-icon {
+    background: var(--ce-orange);
+    color: #fff;
+  }
+
+  .ce-price-check {
+    border-color: var(--ce-orange);
+    background: var(--ce-orange);
+    color: #fff;
+  }
+}
+
+@mixin ce-seg-selected {
+  background: var(--ce-teal);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(36, 70, 85, 0.22);
+
+  svg {
+    color: #ffb77f;
+  }
+}
+
+.course-enquiry-section {
+  .ce-room-radio {
+    // "fixed" keeps the radio inside the visible screen, so the browser
+    // never scrolls the page when a card or button is clicked.
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:has(#ce-room-shared:checked) .ce-price-card[data-room="shared"] {
+    @include ce-card-selected;
+  }
+
+  &:has(#ce-room-private:checked) .ce-price-card[data-room="private"] {
+    @include ce-card-selected;
+  }
+
+  &:has(#ce-room-shared:checked) .ce-seg-opt[data-room="shared"] {
+    @include ce-seg-selected;
+  }
+
+  &:has(#ce-room-private:checked) .ce-seg-opt[data-room="private"] {
+    @include ce-seg-selected;
+  }
+
+  // keyboard focus
+  &:has(#ce-room-shared:focus-visible) .ce-price-card[data-room="shared"],
+  &:has(#ce-room-private:focus-visible) .ce-price-card[data-room="private"],
+  &:has(#ce-room-shared:focus-visible) .ce-seg-opt[data-room="shared"],
+  &:has(#ce-room-private:focus-visible) .ce-seg-opt[data-room="private"] {
+    outline: 2px solid var(--ce-orange);
+    outline-offset: 2px;
+  }
+}

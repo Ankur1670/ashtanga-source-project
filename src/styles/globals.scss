@@ -1,0 +1,269 @@
+@use "./variables" as *;
+// Bootstrap theme overrides (must be set before Bootstrap is loaded)
+@use "../../node_modules/bootstrap/scss/bootstrap" with (
+  $primary: $primary-color,
+  $secondary: $secondary-color,
+  $body-color: $secondary-color,
+  $body-bg: $white-color,
+  $font-family-sans-serif: $paragraph-font,
+  $headings-font-family: $heading-font,
+  $headings-color: $vt-secondary-deep,
+  $border-color: $border-color,
+  $enable-shadows: false,
+  $enable-rounded: true
+);
+
+:root {
+  --primary: #{$primary-color};
+  --primary-dim: #{$vt-primary-dim};
+  --secondary: #{$secondary-color};
+  --secondary-deep: #{$vt-secondary-deep};
+  --cream: #{$vt-cream};
+  --header-height: #{$header-height};
+}
+:root {
+  --primary-color: #f58634;
+  --secondary-color: #244655;
+  --white-color: #ffffff;
+  --black-color: #000000;
+  --primary-light: #fff3e9;
+  --secondary-light: #f3f7f8;
+  --border-color: #d9e5e8;
+  --heading-font: "Cormorant", serif;
+  --paragraph-font: "Montserrat", sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $paragraph-font;
+  color: $secondary-color;
+  background: $white-color;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $heading-font;
+  font-weight: 600;
+  color: $vt-secondary-deep;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color $transition;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: $primary-color;
+  color: $white-color;
+}
+
+
+.btn-vt {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 52px;
+  padding: 15px 30px;
+  overflow: hidden;
+
+  border: 1px solid #ffad70;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    120deg,
+    #f58634 0%,
+    #ff984e 48%,
+    #f07826 100%
+  );
+
+  color: #fff;
+  font-family: $paragraph-font;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+
+  box-shadow:
+    0 5px 0 rgba(177, 81, 22, 0.2),
+    0 9px 22px rgba(245, 134, 52, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 300ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+
+  /* Dark teal hover layer */
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      120deg,
+      #193844,
+      #315f6d,
+      #193844
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  /* Moving shine */
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -50%;
+    left: -75%;
+    width: 45%;
+    height: 200%;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.38),
+      transparent
+    );
+
+    transform: skewX(-22deg);
+    transition: left 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  &:hover {
+    color: #fff;
+    border-color: #315f6d;
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 6px 0 rgba(16, 44, 54, 0.14),
+      0 13px 30px rgba(24, 59, 71, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+    &::before {
+      opacity: 1;
+    }
+
+    &::after {
+      left: 135%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+
+    box-shadow:
+      0 2px 6px rgba(24, 59, 71, 0.2),
+      inset 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(245, 134, 52, 0.45);
+    outline-offset: 4px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Optional outline variant */
+
+  &--outline {
+    background: transparent;
+    color: $primary-color;
+    border-color: $primary-color;
+    box-shadow: none;
+
+    &::before {
+      background: $vt-secondary-deep;
+    }
+
+    &:hover {
+      color: #fff;
+      border-color: $vt-secondary-deep;
+    }
+  }
+
+  /* Optional light variant */
+
+  &--light {
+    background: #fff;
+    color: $vt-secondary-deep;
+    border-color: #fff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+
+    &::before {
+      background: $vt-secondary-deep;
+    }
+
+    &:hover {
+      color: #fff;
+      border-color: $vt-secondary-deep;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-vt,
+  .btn-vt::before,
+  .btn-vt::after {
+    transition: none;
+  }
+}
+
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $primary-color;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 10000;
+  background: $primary-color;
+  color: $white-color;
+  padding: 0.6rem 1rem;
+
+  &:focus {
+    left: 0;
+  }
+}

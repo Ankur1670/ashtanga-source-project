@@ -1,0 +1,329 @@
+.footer {
+  --footer-bg: #1c3640;
+  --footer-bg-deep: #162b33;
+  --footer-orange: #f58634;
+  --footer-text: #e8f0f2;
+  --footer-muted: #b9ccd2;
+  --footer-line: rgb(255 255 255 / 10%);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 72px 0 0;
+  background:
+    radial-gradient(circle at 100% 0, rgb(245 134 52 / 10%), transparent 42%),
+    var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+}
+
+.footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ---------- Grid ---------- */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1fr 1.3fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: 56px;
+}
+
+.column {
+  min-width: 0;
+}
+
+/* ---------- Brand ---------- */
+.logoLink {
+  display: inline-block;
+  margin-bottom: 22px;
+  line-height: 0;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.description {
+  max-width: 360px;
+  margin: 0 0 26px;
+  color: var(--footer-muted);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.socialLink {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--footer-line);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 6%);
+  color: #fff;
+  font-size: 17px;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.socialLink svg {
+  width: 1em;
+  height: 1em;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--footer-orange);
+  background: var(--footer-orange);
+}
+
+/* ---------- Titles ---------- */
+.sectionTitle {
+  position: relative;
+  margin: 0 0 28px;
+  padding-bottom: 14px;
+  color: #fff;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sectionTitle::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--footer-orange);
+  content: "";
+}
+
+/* ---------- Link lists ---------- */
+.linkList {
+  display: grid;
+  gap: 12px;
+}
+
+.linkList a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--footer-text);
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.linkIcon {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  color: var(--footer-orange);
+  transition: transform 0.25s ease;
+}
+
+.linkList a:hover,
+.linkList a:focus-visible {
+  color: var(--footer-orange);
+}
+
+.linkList a:hover .linkIcon,
+.linkList a:focus-visible .linkIcon {
+  transform: translateX(3px);
+}
+
+/* ---------- Contact ---------- */
+.contactList {
+  display: grid;
+  gap: 16px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--footer-text);
+  font-size: 14px;
+  line-height: 1.7;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.contactIcon {
+  display: inline-flex;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(245 134 52 / 25%);
+  border-radius: 12px;
+  background: rgb(245 134 52 / 12%);
+  color: var(--footer-orange);
+  font-size: 17px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contactIcon svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Centres one-line items against the icon; long addresses grow downward. */
+.contactText {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.contactItem:hover,
+.contactItem:focus-visible {
+  color: #fff;
+}
+
+.contactItem:hover .contactIcon,
+.contactItem:focus-visible .contactIcon {
+  transform: translateY(-2px);
+  background: var(--footer-orange);
+  color: #fff;
+}
+
+/* ---------- Bottom bar ---------- */
+.bottomBar {
+  border-top: 1px solid var(--footer-line);
+  background: var(--footer-bg-deep);
+}
+
+.bottomInner {
+  display: flex;
+  min-height: 68px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 0;
+}
+
+.bottomInner p {
+  margin: 0;
+  color: var(--footer-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.legal a {
+  color: var(--footer-text);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.legal a:hover,
+.legal a:focus-visible {
+  color: var(--footer-orange);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991.98px) {
+  .footer {
+    padding-top: 56px;
+  }
+
+  .mainGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+    padding-bottom: 44px;
+  }
+
+  .brandColumn {
+    grid-column: 1 / -1;
+  }
+
+  .description {
+    max-width: 560px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 575.98px) {
+  .footer {
+    padding-top: 44px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .logo {
+    height: 56px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 22px;
+    font-size: 24px;
+  }
+
+  .bottomInner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .legal {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::before,
+  .footer *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

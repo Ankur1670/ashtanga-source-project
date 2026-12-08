@@ -1,0 +1,550 @@
+@use "@/styles/variables" as *;
+
+$yt-orange: #f58634;
+$yt-teal: #244655;
+$yt-white: #ffffff;
+$yt-light: #f3f7f8;
+$yt-border: #d9e5e8;
+$yt-text: #43545a;
+
+/* SECTION */
+
+.yt-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(44px, 5vw, 72px) 0;
+  
+}
+
+
+
+/* HEADER */
+
+.yt-header {
+  max-width: 900px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.yt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 11px;
+  color: $yt-teal;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.yt-eyebrow-line {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: $yt-orange;
+}
+
+.yt-heading {
+  margin: 0 auto 14px;
+  color: $yt-teal;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(31px, 3.2vw, 43px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+
+.yt-heading span {
+  color: $yt-orange;
+}
+
+.yt-description {
+  max-width: 790px;
+  margin: 0 auto;
+  color: $yt-text;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* SLIDER */
+
+.yt-slider-shell {
+  position: relative;
+  padding: 0 42px;
+}
+
+.yt-swiper {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 2px 18px;
+}
+
+.yt-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.yt-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+  min-width: 0;
+}
+
+/* CARD */
+
+.yt-teacher-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(36 70 85 / 10%);
+  border-radius: 23px;
+  background: $yt-white;
+  box-shadow: 0 10px 32px rgb(36 70 85 / 7%);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* IMAGE — FULL IMAGE VISIBLE, NO CROP */
+
+.yt-teacher-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 255px;
+  min-height: 255px;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 10px 14px 48px;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgb(245 134 52 / 9%),
+      transparent 68%
+    ),
+    linear-gradient(
+      145deg,
+      #fffaf5 0%,
+      #f3f7f8 100%
+    );
+}
+
+.yt-teacher-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+/* Specialty label */
+
+.yt-teacher-specialty {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid rgb(36 70 85 / 12%);
+  border-radius: 30px;
+  background: rgb(255 255 255 / 96%);
+  color: $yt-teal;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 4px 14px rgb(36 70 85 / 7%);
+}
+
+.yt-specialty-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: $yt-orange;
+  box-shadow: 0 0 0 4px rgb(245 134 52 / 13%);
+}
+
+/* CONTENT */
+
+.yt-teacher-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 21px 17px 18px;
+  text-align: center;
+}
+
+.yt-teacher-label {
+  margin-bottom: 7px;
+  color: $yt-orange;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+}
+
+.yt-teacher-name {
+  margin: 0 0 8px;
+  color: $yt-teal;
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(24px, 2vw, 29px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.yt-teacher-subject {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  margin: 0;
+  color: $yt-text;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.yt-teacher-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.yt-teacher-divider::before,
+.yt-teacher-divider::after {
+  width: 35%;
+  height: 1px;
+  background: $yt-border;
+  content: "";
+}
+
+.yt-teacher-divider span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  margin: 0 10px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: $yt-orange;
+}
+
+.yt-teacher-experience {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 47px;
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 1px solid rgb(36 70 85 / 22%);
+  border-radius: 30px;
+  background: linear-gradient(
+    100deg,
+    rgb(245 134 52 / 5%),
+    rgb(36 70 85 / 4%)
+  );
+  color: $yt-teal;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.yt-experience-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $yt-orange;
+}
+
+/* NAVIGATION */
+
+.yt-nav-button {
+  position: absolute;
+  top: 40%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgb(36 70 85 / 20%);
+  border-radius: 50%;
+  background: $yt-white;
+  color: $yt-teal;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgb(36 70 85 / 10%);
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.yt-prev {
+  left: -1px;
+}
+
+.yt-next {
+  right: -1px;
+}
+
+/* FOOTER */
+
+.yt-slider-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.yt-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 20px;
+}
+
+.yt-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  border-radius: 20px;
+  background: rgb(36 70 85 / 30%);
+  opacity: 1;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.yt-pagination .swiper-pagination-bullet-active {
+  width: 25px;
+  background: $yt-orange;
+}
+
+.yt-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 11px 22px;
+  border: 1px solid $yt-teal;
+  border-radius: 30px;
+  background: $yt-teal;
+  color: $yt-white;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.yt-footer-note {
+  color: $yt-text;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+  .yt-teacher-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(245 134 52 / 55%);
+    box-shadow:
+      0 18px 40px rgb(36 70 85 / 12%),
+      0 5px 16px rgb(245 134 52 / 8%);
+  }
+
+  .yt-teacher-card:hover .yt-teacher-image img {
+    transform: scale(1.025);
+  }
+
+  .yt-nav-button:hover {
+    border-color: $yt-orange;
+    background: $yt-orange;
+    color: $yt-white;
+  }
+
+  .yt-view-all:hover {
+    border-color: $yt-orange;
+    background: $yt-orange;
+    color: $yt-white;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 991.98px) {
+  .yt-section {
+    padding: 48px 0;
+  }
+
+  .yt-header {
+    margin-bottom: 27px;
+  }
+
+  .yt-slider-shell {
+    padding: 0 32px;
+  }
+
+  .yt-teacher-image {
+    height: 230px;
+    min-height: 230px;
+    padding: 8px 10px 45px;
+  }
+
+  .yt-teacher-content {
+    padding: 19px 13px 16px;
+  }
+
+  .yt-teacher-name {
+    font-size: 25px;
+  }
+
+  .yt-slider-footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .yt-footer-note {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 575.98px) {
+  .yt-section {
+    padding: 38px 0;
+  }
+
+  .yt-header {
+    margin-bottom: 20px;
+  }
+
+  .yt-eyebrow {
+    margin-bottom: 9px;
+    font-size: 15px;
+  }
+
+  .yt-heading {
+    font-size: 32px;
+  }
+
+  .yt-description {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .yt-slider-shell {
+    padding: 0 22px;
+  }
+
+  .yt-swiper {
+    padding: 5px 2px 15px;
+  }
+
+  .yt-teacher-card {
+    border-radius: 20px;
+  }
+
+  .yt-teacher-image {
+    height: 270px;
+    min-height: 270px;
+    padding: 8px 14px 45px;
+  }
+
+  .yt-teacher-content {
+    padding: 20px 16px 17px;
+  }
+
+  .yt-teacher-name {
+    font-size: 28px;
+  }
+
+  .yt-nav-button {
+    top: 40%;
+    width: 37px;
+    height: 37px;
+  }
+
+  .yt-prev {
+    left: -5px;
+  }
+
+  .yt-next {
+    right: -5px;
+  }
+
+  .yt-slider-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .yt-pagination {
+    justify-content: center;
+    order: 1;
+  }
+
+  .yt-view-all {
+    order: 2;
+    width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .yt-teacher-card,
+  .yt-teacher-image img,
+  .yt-nav-button,
+  .yt-view-all,
+  .yt-pagination .swiper-pagination-bullet {
+    transition: none !important;
+  }
+}

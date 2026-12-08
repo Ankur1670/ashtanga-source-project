@@ -1,0 +1,505 @@
+@use "../../styles/variables" as *;
+
+/* ==========================================================
+   DAILY SCHEDULE
+   Background: same as the Assessment (and Gain) section.
+   Left: a timeline of the day. Right: a four-photo collage
+   that is always as tall as the schedule.
+
+   Font sizes: h2 = 40px (28px on phones), text = 16px
+========================================================== */
+
+.cs-sch-section {
+  --h-orange: #f58634;
+  --h-teal: #244655;
+  --h-teal-deep: #16313c;
+  --h-ink: #111618;
+  --h-text: #3e5153;
+  --h-line: #d9e5e8;
+  --h-serif: var(--heading-font, "Cormorant"), Georgia, serif;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 80px) 0;
+
+  /* same background as the Assessment section */
+  background:
+    radial-gradient(circle at 0% 0%, rgb(245 134 52 / 12%), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgb(36 70 85 / 9%), transparent 40%),
+    linear-gradient(180deg, #fffaf5 0%, #f7f4ef 100%);
+
+  /* bottom line */
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--h-orange) 25%,
+      var(--h-teal) 50%,
+      var(--h-orange) 75%,
+      transparent
+    );
+    content: "";
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ========================================
+   HEADER  (full width)
+======================================== */
+
+.cs-sch-section .cs-sch-header {
+  width: 100%;
+  margin: 0 0 clamp(24px, 3.5vw, 38px);
+  text-align: center;
+
+  h2 {
+    width: 100%;
+    margin: 16px 0 0;
+    color: var(--h-ink);
+    font-family: var(--h-serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+
+    em {
+      color: var(--h-orange);
+      font-style: italic;
+    }
+  }
+}
+
+/* ========================================
+   LAYOUT  (collage stretches to the schedule height)
+======================================== */
+
+.cs-sch-section .cs-sch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(30px, 4vw, 56px);
+}
+
+.cs-sch-section .cs-sch-main {
+  min-width: 0;
+}
+
+/* ========================================
+   TIMELINE
+======================================== */
+
+.cs-sch-section .cs-sch-list {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* dashed line running through the icons */
+  &::before {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 26px;
+    width: 0;
+    border-left: 2px dashed rgba(245, 134, 52, 0.55);
+    content: "";
+  }
+}
+
+.cs-sch-section .cs-sch-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
+  background: #ffffff;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateX(6px);
+    border-color: rgba(245, 134, 52, 0.6);
+    box-shadow: 0 16px 30px -20px rgba(24, 54, 64, 0.45);
+
+    .cs-sch-icon {
+      border-color: var(--h-orange);
+      background: linear-gradient(145deg, #f9a064, var(--h-orange));
+      color: #ffffff;
+    }
+  }
+
+  /* meals and rest */
+  &--break {
+    border-color: rgba(245, 134, 52, 0.35);
+    background: linear-gradient(
+      90deg,
+      var(--primary-light, #fff3e9) 0%,
+      #ffffff 100%
+    );
+  }
+
+  /* end of the day */
+  &--end {
+    border-color: var(--h-teal-deep);
+    background: linear-gradient(135deg, var(--h-teal) 0%, var(--h-teal-deep) 100%);
+
+    .cs-sch-title {
+      color: #ffffff;
+    }
+
+    .cs-sch-time {
+      border-color: var(--h-orange);
+      background: var(--h-orange);
+      color: #ffffff;
+    }
+  }
+}
+
+.cs-sch-section .cs-sch-row {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.cs-sch-section .cs-sch-title {
+  flex: 1 1 170px;
+  color: var(--h-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cs-sch-section .cs-sch-time {
+  flex: 0 0 auto;
+  padding: 3px 12px;
+  border: 1px solid var(--h-line);
+  border-radius: 50px;
+  background: var(--secondary-light, #f3f7f8);
+  color: var(--h-teal);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ----- ICON BADGE (same look as the Gain section) ----- */
+
+.cs-sch-section .cs-sch-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  overflow: hidden;
+  color: var(--h-teal);
+  background: linear-gradient(145deg, #ffffff 0%, #fff1e2 100%);
+  border: 1px solid rgba(245, 134, 52, 0.35);
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 8px 18px -8px rgba(245, 134, 52, 0.55);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    );
+    transform: skewX(-20deg);
+    content: "";
+  }
+
+  svg {
+    position: relative;
+    z-index: 1;
+    width: 23px;
+    height: 23px;
+    filter: drop-shadow(0 3px 5px rgba(36, 70, 85, 0.25));
+  }
+
+  &--star {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+
+    svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+}
+
+@keyframes cs-sch-shine {
+  0%, 55% { left: -80%; }
+  100% { left: 140%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-sch-section .cs-sch-icon::before {
+    animation: cs-sch-shine 4.5s ease-in-out infinite;
+  }
+}
+
+/* ========================================
+   SPECIAL CLASS
+======================================== */
+
+.cs-sch-section .cs-sch-special {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  overflow: hidden;
+  border: 1px dashed rgba(245, 134, 52, 0.7);
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-light, #fff3e9) 0%,
+    #ffffff 55%,
+    var(--secondary-light, #f3f7f8) 100%
+  );
+
+  p {
+    flex: 1 1 220px;
+    margin: 0;
+    color: var(--h-text);
+    font-size: 16px;
+    line-height: 1.6;
+
+    strong {
+      color: var(--h-teal);
+      font-weight: 700;
+    }
+  }
+
+  /* the global Home page button (btn-vt), a little smaller */
+  a.btn-vt {
+    min-height: 44px;
+    padding: 10px 24px;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+/* ========================================
+   COLLAGE  (4 photos)
+======================================== */
+
+.cs-sch-section .cs-sch-collage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  min-height: 520px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* dotted pattern + ring peeking out behind the photos */
+.cs-sch-section .cs-sch-dots {
+  position: absolute;
+  z-index: -1;
+  top: -16px;
+  right: -16px;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(
+    rgba(245, 134, 52, 0.55) 1.8px,
+    transparent 2px
+  );
+  background-size: 15px 15px;
+
+}
+
+.cs-sch-section .cs-sch-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  border-radius: 26px;
+  background: var(--h-teal);
+  box-shadow:
+    0 2px 6px rgba(24, 54, 64, 0.08),
+    0 24px 44px -22px rgba(24, 54, 64, 0.5);
+
+  img {
+    object-fit: cover;
+    transition: transform 1s ease;
+  }
+
+  /* orange glow in the corner */
+  &::after {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 100% 100%, rgba(245, 134, 52, 0.28), transparent 50%),
+      linear-gradient(180deg, rgba(22, 49, 60, 0) 60%, rgba(22, 49, 60, 0.35) 100%);
+    content: "";
+    pointer-events: none;
+  }
+
+  &:hover img {
+    transform: scale(1.08);
+  }
+
+  /* each tile has its own shape and place */
+  &--a {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    border-radius: 26px 26px 26px 90px;
+
+    img {
+      object-position: 50% 30%;
+    }
+  }
+
+  &--b {
+    grid-column: 1;
+    grid-row: 5 / span 2;
+    border-radius: 26px;
+
+    img {
+      object-position: 40% 50%;
+    }
+  }
+
+  &--c {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    border-radius: 26px 90px 26px 26px;
+
+    img {
+      object-position: 50% 45%;
+    }
+  }
+
+  &--d {
+    grid-column: 2;
+    grid-row: 3 / span 4;
+    border-radius: 26px 26px 90px 26px;
+
+    img {
+      object-position: 62% 50%;
+    }
+  }
+}
+
+/* ========================================
+   TABLET  (font sizes stay the same)
+======================================== */
+
+@media (max-width: 991px) {
+  .cs-sch-section {
+    .cs-sch-layout {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    /* collage above the schedule, fixed height when stacked */
+    .cs-sch-collage {
+      order: -1;
+      height: 520px;
+      min-height: 520px;
+    }
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 575px) {
+  .cs-sch-section {
+    .cs-sch-header h2 {
+      font-size: 28px;
+    }
+
+    .cs-sch-collage {
+      height: 420px;
+      min-height: 420px;
+      gap: 10px;
+    }
+
+    .cs-sch-tile {
+      border-width: 2px;
+      border-radius: 20px;
+
+      &--a { border-radius: 20px 20px 20px 56px; }
+      &--c { border-radius: 20px 56px 20px 20px; }
+      &--d { border-radius: 20px 20px 56px 20px; }
+    }
+
+    .cs-sch-item {
+      gap: 10px;
+      padding-right: 10px;
+    }
+
+    .cs-sch-special {
+      padding: 12px;
+    }
+
+    .cs-sch-special a.btn-vt {
+      width: 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-sch-section {
+    .cs-sch-item,
+    .cs-sch-tile img,
+    .cs-sch-icon {
+      transition: none;
+    }
+  }
+}

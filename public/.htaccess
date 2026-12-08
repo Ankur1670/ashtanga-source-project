@@ -1,0 +1,46 @@
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# Legacy PHP URL 301 redirects to preserve SEO rankings
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^yoga-teacher\.php$ /yoga-teachers/ [R=301,L]
+RewriteRule ^yoga-teachers\.php$ /yoga-teachers/ [R=301,L]
+RewriteRule ^about-school\.php$ /about-school/ [R=301,L]
+RewriteRule ^food-and-stay\.php$ /food-and-stay/ [R=301,L]
+RewriteRule ^gallery\.php$ /gallery/ [R=301,L]
+RewriteRule ^blogs\.php$ /blogs/ [R=301,L]
+RewriteRule ^contact-us\.php$ /contact-us/ [R=301,L]
+RewriteRule ^payment\.php$ /payment/ [R=301,L]
+RewriteRule ^privacy-policy\.php$ /privacy-policy/ [R=301,L]
+RewriteRule ^refund-policy\.php$ /refund-policy/ [R=301,L]
+RewriteRule ^200-hour-yoga-teacher-training-cost-in-india\.php$ /200-hour-yoga-teacher-training-cost-in-india/ [R=301,L]
+RewriteRule ^how-much-does-it-cost-to-learn-yoga-in-the-rishikesh\.php$ /how-much-does-it-cost-to-learn-yoga-in-the-rishikesh/ [R=301,L]
+RewriteRule ^bridge-pose-yoga\.php$ /bridge-pose-yoga/ [R=301,L]
+RewriteRule ^100-hour-yoga-teacher-training-in-rishikesh\.php$ /100-hour-yoga-teacher-training-in-rishikesh/ [R=301,L]
+RewriteRule ^200-hour-yoga-teacher-training-in-rishikesh\.php$ /200-hour-yoga-teacher-training-in-rishikesh/ [R=301,L]
+RewriteRule ^300-hour-yoga-teacher-training-in-rishikesh\.php$ /300-hour-yoga-teacher-training-in-rishikesh/ [R=301,L]
+RewriteRule ^sound-healing-course-in-rishikesh\.php$ /sound-healing-course-in-rishikesh/ [R=301,L]
+RewriteRule ^ayurveda-course-in-rishikesh\.php$ /ayurveda-course-in-rishikesh/ [R=301,L]
+RewriteRule ^3-days-yoga-retreat-in-rishikesh\.php$ /3-days-yoga-retreat-in-rishikesh/ [R=301,L]
+RewriteRule ^5-days-yoga-retreat-in-rishikesh\.php$ /5-days-yoga-retreat-in-rishikesh/ [R=301,L]
+RewriteRule ^7-days-yoga-retreat-in-rishikesh\.php$ /7-days-yoga-retreat-in-rishikesh/ [R=301,L]
+RewriteRule ^10-days-yoga-retreat-in-rishikesh\.php$ /10-days-yoga-retreat-in-rishikesh/ [R=301,L]
+RewriteRule ^14-days-yoga-retreat-in-rishikesh\.php$ /14-days-yoga-retreat-in-rishikesh/ [R=301,L]
+
+# Custom Next.js 404 page
+ErrorDocument 404 /404.html
+
+# Gzip compression for faster Core Web Vitals
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching for static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

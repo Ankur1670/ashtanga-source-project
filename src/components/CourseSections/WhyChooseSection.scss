@@ -1,0 +1,363 @@
+@use "../../styles/variables" as *;
+
+/* ==========================================================
+   WHY CHOOSE OUR COURSE  (white background)
+   Two cards side by side, then one wide card that holds
+   the list of experiences as icon tiles.
+
+   Font sizes: h2 = 40px (28px on phones), h3 = 25px,
+   paragraph and list = 16px
+========================================================== */
+
+.cs-why-section {
+  --w-orange: #f58634;
+  --w-teal: #244655;
+  --w-teal-deep: #16313c;
+  --w-ink: #111618;
+  --w-text: #3e5153;
+  --w-line: #d9e5e8;
+  --w-serif: var(--heading-font, "Cormorant"), Georgia, serif;
+
+  background: #ffffff;
+  padding: clamp(44px, 5.5vw, 72px) 0;
+}
+
+/* ========================================
+   HEADER  (full width)
+======================================== */
+
+.cs-why-section .cs-why-header {
+  width: 100%;
+  margin: 0 0 clamp(26px, 3.5vw, 40px);
+  text-align: center;
+
+  h2 {
+    width: 100%;
+    margin: 0 0 14px;
+    color: var(--w-ink);
+    font-family: var(--w-serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+
+    em {
+      color: var(--w-orange);
+      font-style: italic;
+    }
+  }
+
+  p {
+    width: 100%;
+    margin: 0;
+    color: var(--black-color, #000);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.cs-why-section .cs-why-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+  margin-bottom: clamp(16px, 2.2vw, 28px);
+}
+
+.cs-why-section .cs-why-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--w-line);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 134, 52, 0.12), transparent 42%),
+    linear-gradient(180deg, #ffffff 0%, var(--secondary-light, #f3f7f8) 100%);
+  box-shadow:
+    0 2px 6px rgba(24, 54, 64, 0.05),
+    0 26px 46px -26px rgba(24, 54, 64, 0.3);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  /* orange-to-teal bar along the top that grows on hover */
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 90px;
+    height: 5px;
+    border-radius: 0 0 5px 0;
+    background: linear-gradient(90deg, var(--w-orange), var(--w-teal));
+    content: "";
+    transition: width 0.5s ease;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba(245, 134, 52, 0.55);
+    box-shadow:
+      0 2px 6px rgba(24, 54, 64, 0.06),
+      0 36px 56px -26px rgba(24, 54, 64, 0.4);
+
+    &::before {
+      width: 100%;
+    }
+
+    > .cs-why-icon,
+    .cs-why-wide__head > .cs-why-icon {
+      border-color: var(--w-orange);
+      background: linear-gradient(145deg, #f9a064, var(--w-orange));
+      color: #ffffff;
+    }
+  }
+
+  /* h3 = 25px on every screen */
+  h3 {
+    margin: 22px 0 12px;
+    color: var(--w-teal);
+    font-family: var(--w-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: var(--w-text);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+/* wide card */
+.cs-why-section .cs-why-card--wide {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(36, 70, 85, 0.1), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(245, 134, 52, 0.14), transparent 42%),
+    linear-gradient(135deg, #ffffff 0%, var(--primary-light, #fff3e9) 100%);
+
+  .cs-why-wide__head {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(16px, 2.4vw, 28px);
+
+    h3 {
+      margin-top: 0;
+    }
+  }
+}
+
+/* ----- ICON BADGE (same look as the Gain section) ----- */
+
+.cs-why-section .cs-why-icon {
+  position: relative;
+  display: grid;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  overflow: hidden;
+  color: var(--w-teal);
+  background: linear-gradient(145deg, #ffffff 0%, #fff1e2 100%);
+  border: 1px solid rgba(245, 134, 52, 0.35);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 12px 26px -10px rgba(245, 134, 52, 0.55);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    );
+    transform: skewX(-20deg);
+    content: "";
+  }
+
+  svg {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    filter: drop-shadow(0 4px 6px rgba(36, 70, 85, 0.25));
+  }
+
+  &--sm {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+
+    svg {
+      width: 27px;
+      height: 27px;
+    }
+  }
+}
+
+@keyframes cs-why-shine {
+  0%, 55% { left: -80%; }
+  100% { left: 140%; }
+}
+
+@keyframes cs-why-bob {
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-why-section .cs-why-icon {
+    animation: cs-why-bob 4s ease-in-out infinite;
+
+    &::before {
+      animation: cs-why-shine 4.5s ease-in-out infinite;
+    }
+  }
+}
+
+/* ========================================
+   EXPERIENCES  (icon tiles)
+======================================== */
+
+.cs-why-section .cs-why-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 14px 20px;
+    border: 1px solid var(--w-line);
+    border-radius: 20px;
+    background: #ffffff;
+    color: var(--w-ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 134, 52, 0.6);
+      box-shadow: 0 20px 34px -22px rgba(24, 54, 64, 0.45);
+
+      .cs-why-icon {
+        border-color: var(--w-orange);
+        background: linear-gradient(145deg, #f9a064, var(--w-orange));
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+/* ========================================
+   TABLET  (font sizes stay the same)
+======================================== */
+
+@media (max-width: 991px) {
+  .cs-why-section {
+    .cs-why-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-why-section {
+    .cs-why-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 575px) {
+  .cs-why-section {
+    .cs-why-header h2 {
+      font-size: 28px;
+    }
+
+    .cs-why-card {
+      border-radius: 22px;
+    }
+
+    .cs-why-icon {
+      flex-basis: 54px;
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+
+      svg {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    .cs-why-icon--sm {
+      flex-basis: 44px;
+      width: 44px;
+      height: 44px;
+
+      svg {
+        width: 25px;
+        height: 25px;
+      }
+    }
+
+    .cs-why-wide__head {
+      flex-direction: column;
+      gap: 18px;
+
+      h3 {
+        margin-top: 0;
+      }
+    }
+
+    .cs-why-list {
+      gap: 10px;
+
+      li {
+        padding: 14px 8px 16px;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-why-section {
+    .cs-why-card,
+    .cs-why-card::before,
+    .cs-why-icon,
+    .cs-why-list li {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,152 @@
+
+@use "@/styles/variables" as *;
+
+/* =========================================
+   REUSABLE ALTERNATE SECTION GRADIENT
+========================================= */
+
+:global(.section-gradient) {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgb(245 134 52 / 7%),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgb(36 70 85 / 6%),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #fffaf5 0%,
+      #f8f8f5 48%,
+      #f1f6f6 100%
+    );
+}
+
+/* Bottom gradient accent line */
+
+:global(.section-gradient)::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #f58634 20%,
+    #244655 50%,
+    #f58634 80%,
+    transparent 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+:global(.welcome-section) {
+  padding: clamp(36px, 5vw, 66px) 0;
+  overflow: hidden;
+  color: var(--secondary-color, #244655);
+}
+
+:global(.welcome-content) {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+:global(.welcome-heading) {
+  max-width: 1250px;
+  margin: 0 0 16px;
+  color: var(--secondary-color, #244655);
+  font-family: var(--heading-font, "Cormorant"), Georgia, serif;
+  font-size: clamp(29px, 3.1vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+
+:global(.welcome-heading) span {
+  position: relative;
+  color: var(--primary-color, #f58634);
+}
+
+:global(.welcome-description) {
+  max-width: 100%;
+  color: #253d45;
+  font-family: var(--paragraph-font, "Montserrat"), sans-serif;
+  font-size: clamp(15px, 1.22vw, 16px);
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+:global(.welcome-description) p {
+  margin: 0 0 21px;
+}
+
+:global(.welcome-description) p:last-child {
+  margin-bottom: 0;
+}
+
+:global(.welcome-description) strong {
+  color: var(--primary-color, #f58634);
+  font-weight: 700;
+}
+
+:global(.welcome-description) a {
+  color: var(--primary-color, #f58634);
+  font-weight: 500;
+  text-decoration: none;
+  text-decoration-color: rgb(245 134 52 / 45%);
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease,
+    text-decoration 0.2s ease;
+}
+
+:global(.welcome-description) a:hover {
+  color: var(--secondary-color, #244655);
+  text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767.98px) {
+  :global(.welcome-section) {
+    padding: 35px 0;
+  }
+
+  :global(.welcome-heading) {
+    margin-bottom: 14px;
+    font-size: clamp(27px, 6vw, 36px);
+    line-height: 1.25;
+  }
+
+  :global(.welcome-description) {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  :global(.welcome-description) p {
+    margin-bottom: 16px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.welcome-description) a {
+    transition: none;
+  }
+}
