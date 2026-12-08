@@ -48,7 +48,7 @@ import "../CourseSections/AboutSection.scss";
 import "./Retreat.scss";
 
 /* ---------- Where "Apply Now" and "WhatsApp Us" go ---------- */
-const APPLY_HREF = "#ce-enquiry-form";
+const APPLY_HREF = "/enroll-now/?type=retreat";
 const WHATSAPP_HREF = "https://wa.me/918273667980";
 
 /* ---------- Photos (files are in public/images) ---------- */

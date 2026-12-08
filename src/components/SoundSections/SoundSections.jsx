@@ -248,7 +248,7 @@ export function ShCoursesSection({ data }) {
                   <a href={APPLY_HREF} className="btn-vt btn-vt--outline">
                     Enquire Now
                   </a>
-                  <a href={APPLY_HREF} className="btn-vt">
+                  <a href="/enroll-now/?type=sound" className="btn-vt">
                     Apply Now
                   </a>
                 </div>

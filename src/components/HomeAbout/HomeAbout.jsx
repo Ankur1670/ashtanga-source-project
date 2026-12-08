@@ -231,7 +231,7 @@ export default function HomeAbout() {
               </div>
 
               <div className="home-about-actions">
-                <Link href="/contact-us" className="btn-vt">
+                <Link href="/enroll-now" className="btn-vt">
                   Apply Now
                 </Link>
 

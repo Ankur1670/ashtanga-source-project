@@ -404,7 +404,7 @@ export default function Header() {
           </nav>
 
           <Link
-            href="/payment"
+            href="/enroll-now"
             className={`btn-vt ${styles.desktopEnroll}`}
           >
             Enroll Now
@@ -557,7 +557,7 @@ export default function Header() {
           </ul>
 
           <Link
-            href="/payment"
+            href="/enroll-now"
             className={`btn-vt ${styles.mobileEnroll}`}
             onClick={closeMenu}
           >

@@ -102,7 +102,7 @@ export default function PriceTableSection({
                 </td>
 
                 <td className="cs-price-book">
-                  <a href="#ce-enquiry-form" className="btn-vt">
+                  <a href={`/enroll-now/?type=ttc&program=${hours}`} className="btn-vt">
                     Apply Now
                     <PiArrowRightBold aria-hidden="true" />
                   </a>

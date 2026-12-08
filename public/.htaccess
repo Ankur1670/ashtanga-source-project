@@ -1,6 +1,11 @@
 Options -MultiViews -Indexes
 RewriteEngine On
 
+# Never let visitors open the mail settings file (it holds the Gmail password)
+<FilesMatch "^mail-config(\.example)?\.php$">
+  Require all denied
+</FilesMatch>
+
 # Legacy PHP URL 301 redirects to preserve SEO rankings
 RewriteRule ^index\.php$ / [R=301,L]
 RewriteRule ^yoga-teacher\.php$ /yoga-teachers/ [R=301,L]

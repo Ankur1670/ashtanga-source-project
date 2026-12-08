@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Award,
   CalendarDays,
@@ -152,33 +153,40 @@ export default function CourseEnquirySection({
   // section). The price cards and the form buttons are labels for them, so
   // both places always stay in sync, even before JavaScript has loaded.
 
-  const handleSubmit = (event) => {
+  // idle | sending | success | error
+  const [status, setStatus] = useState({ state: "idle", message: "" });
+
+  const handleSubmit = async (event) => {
     if (onSubmit) {
       onSubmit(event);
       return;
     }
 
-    // Default: open the visitor's mail app with the enquiry filled in.
+    // Default: send the enquiry to /send-enquiry.php (PHPMailer on the server).
     event.preventDefault();
+    const form = event.currentTarget;
+    setStatus({ state: "sending", message: "" });
 
-    const data = new FormData(event.currentTarget);
-    const get = (key) => data.get(key)?.toString().trim() || "";
+    try {
+      const response = await fetch("/send-enquiry.php", {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const result = await response.json();
 
-    const name = `${get("firstName")} ${get("lastName")}`.trim();
-    const subject = encodeURIComponent(
-      `Course enquiry: ${get("course")} - ${name}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${get("email")}\nPhone: ${get(
-        "countryCode"
-      )} ${get("mobile")}\nGender: ${get("gender")}\nCourse: ${get(
-        "course"
-      )}\nAccommodation: ${get("accommodation")}\n\nMessage:\n${get(
-        "message"
-      )}`
-    );
-
-    window.location.href = `mailto:ashtangayogainrishikesh@gmail.com?subject=${subject}&body=${body}`;
+      if (result.ok) {
+        form.reset();
+        setStatus({ state: "success", message: result.message });
+      } else {
+        setStatus({ state: "error", message: result.message });
+      }
+    } catch {
+      setStatus({
+        state: "error",
+        message:
+          "Sorry, your message could not be sent. Please try again or WhatsApp us.",
+      });
+    }
   };
 
   // description can be one string (blank line = new paragraph) or an array
@@ -780,10 +788,44 @@ export default function CourseEnquirySection({
 
                     {/* SUBMIT */}
                     <div className="col-12">
-                      <button className="ce-submit" type="submit">
-                        <span>Submit Enquiry</span>
+                      {/* Spam trap: hidden from visitors, bots fill it in */}
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        style={{ position: "absolute", left: "-9999px" }}
+                      />
+
+                      <button
+                        className="ce-submit"
+                        type="submit"
+                        disabled={status.state === "sending"}
+                      >
+                        <span>
+                          {status.state === "sending"
+                            ? "Sending..."
+                            : "Submit Enquiry"}
+                        </span>
                         <Send size={16} />
                       </button>
+
+                      {status.message && (
+                        <p
+                          role="status"
+                          className="ce-form-note"
+                          style={{
+                            color:
+                              status.state === "success"
+                                ? "#2f7d4f"
+                                : "#b3261e",
+                            fontWeight: 600,
+                          }}
+                        >
+                          {status.message}
+                        </p>
+                      )}
 
                       <p className="ce-form-note">
                         <ShieldCheck size={13} />

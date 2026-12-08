@@ -14,6 +14,7 @@ const routes = [
   "/bridge-pose-yoga/",
   "/contact-us/",
   "/payment/",
+  "/enroll-now/",
   "/privacy-policy/",
   "/refund-policy/",
   "/100-hour-yoga-teacher-training-in-rishikesh/",

@@ -7,3 +7,4 @@ out
 .vercel
 next-env.d.ts
 .kiro/
+public/mail-config.php
