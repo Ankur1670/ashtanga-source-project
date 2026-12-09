@@ -47,7 +47,6 @@ export const metadata = {
     "yoga school Rishikesh",
   ],
   icons: {
-    icon: "/preloader.png",
     apple: "/preloader.png",
   },
   alternates: { canonical: "/" },
